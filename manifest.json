@@ -1,0 +1,10 @@
+{
+  "name": "UNTrack — Comercio Electrónico UNPAZ",
+  "short_name": "UNTrack",
+  "description": "Organizador de cursada, notas y correlatividades para la Tecnicatura Universitaria en Comercio Electrónico de la UNPAZ (Resolución 191/2022).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#0f3a66",
+  "lang": "es-AR"
+}

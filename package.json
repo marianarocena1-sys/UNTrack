@@ -1,0 +1,11 @@
+{
+  "name": "untrack-unpaz",
+  "version": "2.1.0",
+  "description": "UNTrack — Aplicación modular en capas para organizar la cursada de la Tecnicatura Universitaria en Comercio Electrónico (UNPAZ · Res. 191/2022).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:portable": "node scripts/build-portable.mjs"
+  }
+}

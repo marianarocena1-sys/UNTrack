@@ -1,0 +1,5161 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f3a66">
+    <meta name="description" content="UNTrack: organizá tu cursada, notas y correlatividades de la Tecnicatura Universitaria en Comercio Electrónico de la UNPAZ (Resolución 191/2022).">
+    <title>UNTrack — Comercio Electrónico · UNPAZ</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f3a66'/%3E%3Cstop offset='1' stop-color='%230277a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='34' font-weight='800'%3EU%3C/text%3E%3C/svg%3E">
+    <style>
+:root {
+  color-scheme: light;
+  --page: #f3f6fa;
+  --surface: #ffffff;
+  --surface-soft: #eef3f8;
+  --surface-hover: #f7fafe;
+  --ink: #102033;
+  --ink-strong: #081526;
+  --muted: #4b5d73;
+  --line: #d8e2ee;
+  --line-strong: #b9c8da;
+
+  /* UNPAZ-inspired academic palette */
+  --primary: #0f3a66;
+  --primary-dark: #0a2847;
+  --accent: #0277a8;
+  --accent-soft: #e6f4fb;
+  --teal: #0d7a6f;
+
+  /* Semantic subject status colors (WCAG >= 5:1 on surfaces) */
+  --green: #0d6e48;
+  --green-soft: #e5f6ee;
+  --green-border: #8ad6b4;
+
+  --blue: #1855b0;
+  --blue-soft: #e8f1ff;
+  --blue-border: #97bcf5;
+
+  --amber: #945200;
+  --amber-soft: #fef4e0;
+  --amber-border: #efc67a;
+
+  --locked: #4d5b6c;
+  --locked-soft: #ebeff4;
+  --locked-border: #c5ced9;
+
+  --danger: #a62626;
+  --danger-soft: #fdecec;
+
+  --shadow-sm: 0 2px 8px rgba(15, 42, 74, 0.05);
+  --shadow: 0 12px 32px rgba(15, 42, 74, 0.08);
+  --shadow-lg: 0 22px 54px rgba(10, 30, 56, 0.16);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --font-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: calc(16px * var(--font-scale));
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+#page-content:focus,
+#page-content:focus-visible {
+  outline: none;
+}
+
+a {
+  color: inherit;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: 10px;
+  left: 10px;
+  padding: 10px 16px;
+  transform: translateY(-160%);
+  border-radius: var(--radius-sm);
+  background: var(--primary-dark);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  height: 70px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(140deg, var(--primary), var(--accent));
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  box-shadow: 0 6px 14px rgba(15, 58, 102, 0.24);
+}
+
+.brand-copy {
+  display: grid;
+  line-height: 1.15;
+}
+
+.brand-copy strong {
+  color: var(--ink-strong);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-copy small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.degree-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.topbar-quick-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.avatar-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.avatar-button:hover {
+  transform: scale(1.05);
+}
+
+/* Main layout */
+.app-layout {
+  display: grid;
+  max-width: 1520px;
+  min-height: calc(100vh - 70px);
+  grid-template-columns: 248px minmax(0, 1fr);
+  margin: 0 auto;
+}
+
+.side-rail {
+  position: sticky;
+  top: 70px;
+  display: flex;
+  height: calc(100vh - 70px);
+  flex-direction: column;
+  padding: 26px 16px 20px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.nav-caption {
+  margin: 0 0 10px 12px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.side-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.nav-item {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.nav-item.is-active {
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-item.is-active .icon {
+  color: var(--accent);
+}
+
+.rail-progress-mini {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.rail-progress-mini-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.rail-progress-mini small {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.rail-note {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--accent-soft), var(--surface));
+}
+
+.rail-note-icon {
+  color: var(--accent);
+}
+
+.rail-note strong {
+  font-size: 0.86rem;
+  color: var(--ink-strong);
+}
+
+.rail-note > span:last-child {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.rail-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 6px 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.rail-source:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 36px 96px;
+}
+
+.main-content:focus {
+  outline: none;
+}
+
+/* Typography & headings */
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1, h2, h3 {
+  color: var(--ink-strong);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  margin-bottom: 4px;
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  line-height: 1.2;
+}
+
+h2 {
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.subheading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Cards */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Welcome / shared banner */
+.welcome-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 15px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.welcome-card strong {
+  display: block;
+  color: var(--primary-dark);
+  font-size: 0.92rem;
+}
+
+.welcome-card p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.shared-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.shared-banner strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.shared-banner p {
+  margin: 2px 0 0;
+  font-size: 0.83rem;
+}
+
+/* Hero card */
+.hero-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+  padding: 30px 34px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(125deg, #0b2340 0%, #103b66 56%, #0b648f 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.hero-card::after {
+  position: absolute;
+  right: -40px;
+  bottom: -140px;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-copy,
+.progress-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy {
+  max-width: 560px;
+}
+
+.hero-kicker {
+  margin-bottom: 10px;
+  color: #bae6fd;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+}
+
+.hero-copy > p:last-of-type {
+  max-width: 470px;
+  margin-bottom: 22px;
+  color: #e0f2fe;
+  font-size: 0.94rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 58, 102, 0.2);
+}
+.button-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.button-accent {
+  background: var(--accent);
+  color: #ffffff;
+}
+.button-accent:hover:not(:disabled) {
+  background: #02638d;
+}
+
+.button-light {
+  background: #ffffff;
+  color: var(--primary-dark);
+}
+.button-light:hover:not(:disabled) {
+  background: #f0f9ff;
+}
+
+.button-ghost {
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.button-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.button-outline {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.button-outline:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.button-danger {
+  border-color: color-mix(in srgb, var(--danger) 28%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.button-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 15%, var(--danger-soft));
+}
+
+.icon-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Progress ring */
+.progress-wrap {
+  display: grid;
+  min-width: 174px;
+  justify-items: center;
+  gap: 4px;
+}
+
+.progress-ring {
+  width: 152px;
+  height: 152px;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.progress-track,
+.progress-value {
+  fill: none;
+  stroke-width: 10;
+}
+
+.progress-track {
+  stroke: rgba(255, 255, 255, 0.2);
+}
+
+.progress-value {
+  stroke: #5eead4;
+  stroke-linecap: round;
+  stroke-dasharray: 326.7;
+  stroke-dashoffset: 326.7;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-number {
+  fill: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.progress-copy {
+  fill: #bae6fd;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+}
+
+.ring-text {
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+
+.ring-caption {
+  color: #e0f2fe;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ring-subcaption {
+  color: #bae6fd;
+  font-size: 0.75rem;
+}
+
+/* Metrics */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 18px;
+}
+
+.metric-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.metric-icon.green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.metric-icon.blue {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.metric-icon.amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.metric-value {
+  display: block;
+  color: var(--ink-strong);
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.metric-value span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.metric-label {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* Section heading */
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 14px;
+}
+
+.section-heading .subheading {
+  margin-top: 2px;
+  font-size: 0.84rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Year cards */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.year-card {
+  width: 100%;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.year-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.year-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.year-topline h3 {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
+.year-count {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.year-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bar-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--surface-soft);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.5s ease;
+}
+
+.year-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.year-cta {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Recommended next courses grid */
+.next-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.next-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.next-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.next-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.next-copy strong {
+  display: block;
+  color: var(--ink-strong);
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.next-copy small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.next-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+/* Tags / pills */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tag-success {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.tag-course {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.tag-regular {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.tag-blocked {
+  background: var(--locked-soft);
+  color: var(--locked);
+}
+
+.tag-impact {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+/* Career info accordion on Home */
+.career-info-card {
+  margin-top: 24px;
+  padding: 18px 20px;
+}
+
+.career-info-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink-strong);
+  list-style: none;
+}
+
+.career-info-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.career-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.career-info-grid h3 {
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.career-info-grid p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.career-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Plan view controls */
+.plan-controls {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.plan-top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.year-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.year-tab {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.year-tab:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.year-tab.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.search-wrap {
+  position: relative;
+  min-width: 240px;
+  flex: 1;
+  max-width: 360px;
+}
+
+.search-wrap .icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 36px 8px 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.filter-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.filter-count {
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--surface-soft);
+  font-size: 0.72rem;
+}
+
+.filter-chip.is-active .filter-count {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.plan-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--primary-dark);
+  font-size: 0.82rem;
+}
+
+/* Term sections & subject cards */
+.term-section {
+  margin: 22px 0 26px;
+}
+
+.term-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--ink-strong);
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.term-title small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.term-title::after {
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+  content: "";
+}
+
+.subject-list {
+  display: grid;
+  gap: 10px;
+}
+
+.subject-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.subject-card:hover {
+  transform: translateX(2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: var(--shadow-sm);
+}
+
+.subject-card.is-approved {
+  border-left-color: var(--green);
+  background: var(--green-soft);
+}
+
+.subject-card.is-in-progress {
+  border-left-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.subject-card.is-regular {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.subject-card.is-locked {
+  border-left-color: var(--locked-border);
+  background: var(--locked-soft);
+  color: var(--locked);
+}
+
+.subject-code {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.is-approved .subject-code {
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+  color: var(--green);
+}
+
+.is-in-progress .subject-code {
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  color: var(--blue);
+}
+
+.is-regular .subject-code {
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  color: var(--amber);
+}
+
+.is-locked .subject-code {
+  background: color-mix(in srgb, var(--locked) 14%, transparent);
+  color: var(--locked);
+}
+
+.subject-copy {
+  min-width: 0;
+}
+
+.subject-copy-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.subject-copy strong {
+  color: var(--ink-strong);
+  font-size: 0.94rem;
+  line-height: 1.3;
+}
+
+.is-locked .subject-copy strong {
+  color: var(--locked);
+}
+
+.subject-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.subject-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grade-pill {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.subject-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.is-approved .subject-state {
+  color: var(--green);
+}
+.is-in-progress .subject-state {
+  color: var(--blue);
+}
+.is-regular .subject-state {
+  color: var(--amber);
+}
+.is-locked .subject-state {
+  color: var(--locked);
+}
+
+/* Pulse animation on approve */
+@keyframes approve-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(13, 110, 72, 0.45); }
+  100% { box-shadow: 0 0 0 14px rgba(13, 110, 72, 0); }
+}
+
+.pulse-approved {
+  animation: approve-pulse 0.7s ease-out;
+}
+
+/* Correlatividades 5-column DAG graph */
+.dependency-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.graph-card {
+  overflow: hidden;
+}
+
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.graph-toolbar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zoom-controls button {
+  display: grid;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.zoom-controls button:hover {
+  border-color: var(--accent);
+}
+
+.zoom-controls span {
+  min-width: 44px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.graph-viewport {
+  overflow: auto;
+  padding: 20px;
+  background: var(--surface-hover);
+}
+
+.graph-scale-wrap {
+  position: relative;
+  transform-origin: top left;
+}
+
+.graph-stage {
+  position: relative;
+  width: 1160px;
+  height: 560px;
+  transform-origin: top left;
+}
+
+.graph-lines {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 1160px;
+  height: 560px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.graph-edge {
+  fill: none;
+  stroke: #a5b5c9;
+  stroke-width: 1.9;
+  transition: stroke 0.2s ease, opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.graph-edge.is-dimmed {
+  opacity: 0.16;
+}
+
+.graph-edge.is-req {
+  stroke: #d97706;
+  stroke-width: 3;
+}
+
+.graph-edge.is-unlock {
+  stroke: #0277a8;
+  stroke-width: 3;
+}
+
+.graph-column {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 196px;
+  gap: 12px;
+}
+
+.graph-column[data-term="1"] { left: 10px; }
+.graph-column[data-term="2"] { left: 244px; }
+.graph-column[data-term="3"] { left: 478px; }
+.graph-column[data-term="4"] { left: 712px; }
+.graph-column[data-term="5"] { left: 946px; }
+
+.graph-column-heading {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 2px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.graph-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.18s ease, box-shadow 0.15s ease;
+}
+
+.graph-node:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.graph-node.is-approved {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+
+.graph-node.is-in-progress {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.graph-node.is-regular {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+}
+
+.graph-node.is-locked {
+  background: var(--locked-soft);
+  border-color: var(--locked-border);
+  color: var(--locked);
+}
+
+.graph-node.is-dimmed {
+  opacity: 0.34;
+}
+
+.graph-node.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.graph-node.is-req-node {
+  border-color: #d97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+}
+
+.graph-node.is-unlock-node {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(2, 119, 168, 0.25);
+}
+
+.graph-node-code {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.graph-node-name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.graph-node-icon {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.legend .legend-approved { background: var(--green); }
+.legend .legend-course { background: var(--blue); }
+.legend .legend-regular { background: var(--amber); }
+.legend .legend-req { background: #d97706; }
+.legend .legend-unlock { background: var(--accent); }
+
+.selection-card {
+  margin-top: 16px;
+  padding: 18px 20px;
+}
+
+.selection-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.selection-chains {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.chain-box {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.chain-box h3 {
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.course-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.course-chip:hover {
+  border-color: var(--accent);
+}
+.course-chip.is-approved {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* Profile & Sharing */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.profile-card {
+  padding: 22px;
+}
+
+.profile-card-wide {
+  grid-column: 1 / -1;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(140deg, var(--primary), var(--accent));
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.profile-head h2 {
+  margin: 0;
+}
+
+.profile-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 13px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.field label,
+.field legend {
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-row:last-of-type {
+  border-bottom: 0;
+}
+
+.setting-row strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-strong);
+}
+
+.setting-row small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 25px;
+  flex: 0 0 auto;
+  appearance: none;
+  border: 0;
+  border-radius: 99px;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  content: "";
+  transition: transform 0.18s ease;
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::after {
+  transform: translateX(19px);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  gap: 3px;
+}
+
+.segmented button {
+  min-width: 44px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.segmented button.is-active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Badges */
+.badge-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  opacity: 0.75;
+}
+
+.badge-item.is-unlocked {
+  background: var(--surface);
+  border-color: var(--green-border);
+  opacity: 1;
+}
+
+.badge-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--line);
+  color: var(--muted);
+}
+
+.badge-item.is-unlocked .badge-icon {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.badge-item strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-strong);
+}
+
+.badge-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+/* Share & backup action grid */
+.share-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.share-actions .button {
+  justify-content: flex-start;
+}
+
+/* Help accordion */
+.help-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.help-list details {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-soft);
+}
+
+.help-list summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.help-list details p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.data-note,
+.calendar-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+
+.empty-state {
+  padding: 28px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+/* Floating Action Button (FAB — shown on mobile; desktop uses topbar button) */
+.fab {
+  position: fixed;
+  z-index: 18;
+  right: 18px;
+  bottom: 82px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(11, 58, 102, 0.34);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fab span {
+  display: none;
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(11, 58, 102, 0.4);
+}
+
+/* Dialog / modal */
+.app-dialog {
+  width: min(540px, calc(100% - 24px));
+  max-height: min(88vh, 660px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.app-dialog::backdrop {
+  background: rgba(8, 21, 38, 0.54);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-content {
+  padding: 20px 22px;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.dialog-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.dialog-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+.dialog-body {
+  display: grid;
+  gap: 14px;
+}
+
+.dialog-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.dialog-status p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.status-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.status-option.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+.status-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* Onboarding */
+.onboarding {
+  display: grid;
+  justify-items: center;
+  padding: 28px 24px 24px;
+  text-align: center;
+}
+
+.onboarding-art {
+  display: grid;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  margin: 4px 0 18px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, var(--accent-soft), var(--green-soft));
+  color: var(--primary);
+}
+
+.onboarding h2 {
+  max-width: 360px;
+  font-size: 1.35rem;
+}
+
+.onboarding > p {
+  max-width: 360px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.onboarding-dots {
+  display: flex;
+  gap: 7px;
+  margin: 2px 0 18px;
+}
+
+.onboarding-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.onboarding-dots span.is-active {
+  width: 24px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+/* Toasts & Celebration */
+.toast-region {
+  position: fixed;
+  z-index: 50;
+  right: 22px;
+  bottom: 90px;
+  display: grid;
+  gap: 8px;
+}
+
+.toast {
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-strong);
+  box-shadow: var(--shadow);
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: toast-in 0.2s ease-out;
+}
+
+.celebration-layer {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  top: -15px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confetti-fall 1.8s ease-in forwards;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* Dark theme (crisp slate + sky/teal, NO purple-on-dark) */
+body.is-dark {
+  color-scheme: dark;
+  --page: #0b1220;
+  --surface: #131d2f;
+  --surface-soft: #1b2840;
+  --surface-hover: #172338;
+  --ink: #e5edf7;
+  --ink-strong: #f8fafc;
+  --muted: #9eb0c7;
+  --line: #273752;
+  --line-strong: #394e70;
+
+  --primary: #38bdf8;
+  --primary-dark: #7dd3fc;
+  --accent: #2dd4bf;
+  --accent-soft: #122d3a;
+
+  --green: #34d399;
+  --green-soft: #112d26;
+  --green-border: #1e5f4b;
+
+  --blue: #60a5fa;
+  --blue-soft: #152642;
+  --blue-border: #25487d;
+
+  --amber: #fbbf24;
+  --amber-soft: #312512;
+  --amber-border: #6c4d19;
+
+  --locked: #9aa9bc;
+  --locked-soft: #182131;
+  --locked-border: #2e3b52;
+
+  --danger: #f87171;
+  --danger-soft: #371b22;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+body.is-dark .brand-mark,
+body.is-dark .profile-avatar {
+  background: linear-gradient(140deg, #0284c7, #0d9488);
+  color: #ffffff;
+}
+
+body.is-dark .button-primary {
+  background: #0284c7;
+  color: #ffffff;
+}
+body.is-dark .button-primary:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+body.is-dark .button-accent {
+  background: #0f766e;
+  color: #ffffff;
+}
+body.is-dark .button-accent:hover:not(:disabled) {
+  background: #115e59;
+}
+
+body.is-dark .button-light {
+  background: #f8fafc;
+  color: #0b2340;
+}
+
+body.is-dark .year-tab.is-active,
+body.is-dark .segmented button.is-active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+body.is-dark .fab {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  color: #ffffff;
+}
+
+body.is-dark .hero-card {
+  background: linear-gradient(125deg, #0c223d 0%, #10355c 56%, #0c5474 100%);
+}
+
+body.is-dark .welcome-card strong,
+body.is-dark .plan-note {
+  color: #bae6fd;
+}
+
+/* High contrast mode */
+body.is-high-contrast {
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f0f2f5;
+  --surface-hover: #f5f7fa;
+  --ink: #000000;
+  --ink-strong: #000000;
+  --muted: #1f2937;
+  --line: #1f2937;
+  --line-strong: #000000;
+  --primary: #003366;
+  --primary-dark: #001f3f;
+  --accent: #005082;
+  --accent-soft: #e0f2fe;
+  --green: #005a32;
+  --green-soft: #e6f7ee;
+  --green-border: #005a32;
+  --blue: #0044a3;
+  --blue-soft: #e6f0ff;
+  --blue-border: #0044a3;
+  --amber: #7a3e00;
+  --amber-soft: #fff3db;
+  --amber-border: #7a3e00;
+  --locked: #222222;
+  --locked-soft: #e9ecef;
+  --locked-border: #333333;
+}
+
+body.is-high-contrast.is-dark {
+  --page: #000000;
+  --surface: #0a0a0a;
+  --surface-soft: #171717;
+  --ink: #ffffff;
+  --ink-strong: #ffffff;
+  --muted: #e5e7eb;
+  --line: #d1d5db;
+  --line-strong: #ffffff;
+}
+
+body.is-high-contrast .card,
+body.is-high-contrast .button,
+body.is-high-contrast .subject-card,
+body.is-high-contrast .graph-node {
+  border-width: 2px;
+}
+
+body.is-high-contrast .hero-card {
+  background: #002147;
+  border: 2px solid #ffffff;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes confetti-fall {
+  to { opacity: 0; transform: translateY(100vh) rotate(690deg); }
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1024px) {
+  .metric-grid,
+  .dependency-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .next-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 204px minmax(0, 1fr);
+  }
+  .main-content {
+    padding: 26px 22px 96px;
+  }
+  .profile-grid,
+  .career-info-grid,
+  .selection-chains {
+    grid-template-columns: 1fr;
+  }
+  .badge-list,
+  .share-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    height: 62px;
+    padding: 0 16px;
+  }
+  .degree-label,
+  .topbar-add-btn {
+    display: none;
+  }
+  .topbar-quick-progress {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+  }
+  .app-layout {
+    display: block;
+    min-height: calc(100vh - 62px);
+  }
+  .side-rail {
+    display: none;
+  }
+  .main-content {
+    padding: 20px 15px 116px;
+  }
+  .hero-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 20px;
+  }
+  .progress-wrap {
+    justify-self: center;
+  }
+  .progress-ring {
+    width: 132px;
+    height: 132px;
+  }
+  .year-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row,
+  .status-pills {
+    grid-template-columns: 1fr;
+  }
+  .subject-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px;
+  }
+  .subject-right {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .fab {
+    display: inline-flex;
+    right: 16px;
+    bottom: 82px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+  .toast-region {
+    right: 12px;
+    left: 12px;
+    bottom: 80px;
+  }
+  .mobile-nav {
+    position: fixed;
+    z-index: 30;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    min-height: 66px;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 95%, transparent);
+    backdrop-filter: blur(16px);
+  }
+  .mobile-nav-item {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 4px;
+  }
+  .mobile-nav-item small {
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .mobile-nav-item.is-active {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Print stylesheet for exporting academic summary as PDF */
+@media print {
+  .topbar,
+  .side-rail,
+  .mobile-nav,
+  .fab,
+  .toast-region,
+  .celebration-layer,
+  .welcome-card,
+  .hero-actions,
+  .plan-controls,
+  .graph-toolbar,
+  .text-link {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .app-layout {
+    display: block;
+  }
+  .main-content {
+    max-width: 100%;
+    padding: 0;
+  }
+  .card,
+  .hero-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#inicio" data-page="inicio" aria-label="UNTrack, ir al inicio">
+          <span class="brand-mark" aria-hidden="true">U</span>
+          <span class="brand-copy">
+            <strong>UNTrack</strong>
+            <small>Comercio Electrónico · UNPAZ</small>
+          </span>
+        </a>
+        <div class="topbar-meta">
+          <span class="degree-label"><span class="status-dot" aria-hidden="true"></span> Plan Res. 191/2022</span>
+          <span class="topbar-quick-progress tabular" id="topbar-progress" aria-label="Avance actual">0% · 0/23</span>
+          <button class="button button-sm button-primary topbar-add-btn" type="button" data-action="open-add">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Registrar
+          </button>
+          <button class="avatar-button" type="button" data-page="perfil" aria-label="Abrir perfil">E</button>
+        </div>
+      </header>
+
+      <div class="app-layout">
+        <aside class="side-rail" aria-label="Navegación principal">
+          <p class="nav-caption">Tu carrera</p>
+          <nav class="side-nav">
+            <button class="nav-item is-active" type="button" data-page="inicio">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+              Inicio
+            </button>
+            <button class="nav-item" type="button" data-page="plan">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+              Plan de estudios
+            </button>
+            <button class="nav-item" type="button" data-page="correlativas">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7.2 10.6 15.8M16.7 7.2 13.4 15.8M7.5 6h9"/></svg>
+              Correlatividades
+            </button>
+            <button class="nav-item" type="button" data-page="perfil">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+              Perfil y compartir
+            </button>
+          </nav>
+
+          <div class="rail-progress-mini" aria-hidden="true">
+            <div class="rail-progress-mini-head">
+              <span>Avance global</span>
+              <span id="rail-progress-pct" class="tabular">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="rail-progress-bar" style="width:0%"></div></div>
+            <small id="rail-progress-caption">0 de 23 aprobadas</small>
+          </div>
+
+          <div class="rail-note">
+            <span class="rail-note-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 14.3 9.7 21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3z"/></svg>
+            </span>
+            <strong>A tu ritmo</strong>
+            <span>Tu recorrido es único. Guardá tu respaldo o compartí la app con tu grupo de cursada.</span>
+          </div>
+
+          <a class="rail-source" href="https://www.unpaz.edu.ar/grado" target="_blank" rel="noreferrer">
+            UNPAZ · Carreras de grado
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 14 20 4M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+          </a>
+        </aside>
+
+        <main id="main-content" class="main-content" tabindex="-1">
+          <div id="page-content" tabindex="-1"></div>
+        </main>
+      </div>
+
+      <button class="fab" type="button" data-action="open-add" aria-label="Registrar o actualizar una materia">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Registrar materia</span>
+      </button>
+
+      <nav class="mobile-nav" aria-label="Navegación principal">
+        <button class="mobile-nav-item is-active" type="button" data-page="inicio">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+          <small>Inicio</small>
+        </button>
+        <button class="mobile-nav-item" type="button" data-page="plan">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <small>Plan</small>
+        </button>
+        <button class="mobile-nav-item" type="button" data-page="correlativas">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7.2 10.6 15.8M16.7 7.2 13.4 15.8M7.5 6h9"/></svg>
+          <small>Mapa</small>
+        </button>
+        <button class="mobile-nav-item" type="button" data-page="perfil">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+          <small>Perfil</small>
+        </button>
+      </nav>
+    </div>
+
+    <dialog id="subject-dialog" class="app-dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+    <script>
+      if (window.location.protocol === "file:") {
+        window.setTimeout(function () {
+          if (!window.__UNTRACK_BOOTED__) {
+            var el = document.querySelector("#page-content");
+            if (el) {
+              el.innerHTML = '<div class="card" style="padding:24px;max-width:600px;margin:24px auto"><h1>Abrí la versión portable o un servidor local</h1><p>Esta carpeta usa módulos ES (<code>src/main.js</code>) para mantener la arquitectura en capas. Por seguridad de los navegadores, al abrir <code>index.html</code> directamente desde el disco (<code>file://</code>) los módulos se bloquean.</p><p><strong>Para usarla sin servidor (doble clic o WhatsApp):</strong> abrí <a class="text-link" href="./UNTrack-portable.html">UNTrack-portable.html</a>.</p><p><strong>Para desarrollo local:</strong> ejecutá <code>python3 -m http.server 8080</code> en esta carpeta y entrá a <code>http://localhost:8080</code>.</p></div>';
+            }
+          }
+        }, 400);
+      }
+    </script>
+  <script>
+(() => {
+"use strict";
+
+// --- src/data/curricula/unpaz-comercio-electronico-191-2022.js ---
+/**
+ * Capa de Datos — Catálogo de Plan de Estudios
+ * Tecnicatura Universitaria en Comercio Electrónico (UNPAZ)
+ * Fuente oficial: Resolución 191/2022 + Folleto de Difusión UNPAZ
+ *
+ * Para agregar otra carrera o institución, duplicá este archivo con un nuevo `id`
+ * y registralo en `src/data/curricula/index.js`.
+ */
+
+const UNPAZ_COMERCIO_ELECTRONICO = Object.freeze({
+  id: "unpaz-ce-191-2022",
+  institution: "UNPAZ",
+  institutionFull: "Universidad Nacional de José C. Paz",
+  institutionUrl: "https://www.unpaz.edu.ar/grado",
+  department: "Departamento de Economía",
+  contactEmail: "departamentodeeconomia@unpaz.edu.ar",
+  degree: "Tecnicatura Universitaria en Comercio Electrónico",
+  degreeShort: "Comercio Electrónico",
+  degreeTitle: "Técnico/a Universitario/a en Comercio Electrónico (Pre-grado)",
+  resolution: "Resolución 191/2022",
+  durationLabel: "2 años y medio (5 cuatrimestres)",
+  modality: "Presencial con contenido virtual",
+  officialHours: 1600,
+  pdfPlanUrl: "https://www.unpaz.edu.ar/grado",
+  pdfBrochureUrl: "https://www.unpaz.edu.ar/grado",
+  scope:
+    "El/la Técnico/a Universitario/a en Comercio Electrónico puede colaborar o desarrollar el sector de venta en línea de una empresa, organización o emprendimiento propio o de terceros, desarrollar estrategias web, campañas de marketing y asistir en planes de negocio para nuevos canales digitales.",
+  graduateProfile:
+    "Crear tiendas en línea, delinear métricas para el trabajo e inversiones digitales, desarrollar planes comerciales, contenidos web y mejoras de usabilidad, optimizar motores de búsqueda, armar promociones y potenciar capacidades emprendedoras en organizaciones privadas o sociales.",
+  years: [1, 2, 3],
+  terms: [
+    { term: 1, year: 1, label: "1.er cuatrimestre", short: "Año 1 · 1.º C" },
+    { term: 2, year: 1, label: "2.º cuatrimestre", short: "Año 1 · 2.º C" },
+    { term: 3, year: 2, label: "1.er cuatrimestre", short: "Año 2 · 1.º C" },
+    { term: 4, year: 2, label: "2.º cuatrimestre", short: "Año 2 · 2.º C" },
+    { term: 5, year: 3, label: "5.º cuatrimestre · Cierre de carrera", short: "Año 3 · 5.º C" }
+  ],
+  courses: [
+    // Año 1 — 1.er cuatrimestre (5 materias)
+    { id: "01", name: "Tecnología y Sociedad", year: 1, term: 1, area: "Sociedad y Tecnología", hours: 4, requirements: [] },
+    { id: "02", name: "Inglés I", year: 1, term: 1, area: "Idiomas", hours: 4, requirements: [] },
+    { id: "03", name: "Principios de Economía", year: 1, term: 1, area: "Negocios y Gestión", hours: 4, requirements: [] },
+    { id: "04", name: "Comunicación Institucional", year: 1, term: 1, area: "Comunicación y Marketing", hours: 4, requirements: [] },
+    { id: "05", name: "Internet: Infraestructura y Redes", year: 1, term: 1, area: "Tecnología y Web", hours: 4, requirements: [] },
+
+    // Año 1 — 2.º cuatrimestre (4 materias)
+    { id: "06", name: "Semántica de las Interfaces", year: 1, term: 2, area: "Tecnología y Web", hours: 4, requirements: [] },
+    { id: "07", name: "Introducción al Comercio Electrónico", year: 1, term: 2, area: "Negocios y Gestión", hours: 4, requirements: [] },
+    { id: "08", name: "Usabilidad, Seguridad y Estándares Web", year: 1, term: 2, area: "Tecnología y Web", hours: 4, requirements: ["05"] },
+    { id: "09", name: "Inglés II", year: 1, term: 2, area: "Idiomas", hours: 4, requirements: ["02"] },
+
+    // Año 2 — 1.er cuatrimestre (5 materias)
+    { id: "10", name: "Investigación de Mercado", year: 2, term: 3, area: "Negocios y Gestión", hours: 4, requirements: ["03", "07"] },
+    { id: "11", name: "Marco Legal de Negocios Electrónicos", year: 2, term: 3, area: "Negocios y Gestión", hours: 4, requirements: ["07"] },
+    { id: "12", name: "Gestión del Conocimiento", year: 2, term: 3, area: "Sociedad y Tecnología", hours: 4, requirements: ["01"] },
+    { id: "13", name: "Desarrollo Web", year: 2, term: 3, area: "Tecnología y Web", hours: 4, requirements: ["06", "08"] },
+    { id: "14", name: "Formulación, Incubación y Evaluación de Proyectos", year: 2, term: 3, area: "Negocios y Gestión", hours: 4, requirements: ["03"] },
+
+    // Año 2 — 2.º cuatrimestre (4 materias)
+    { id: "15", name: "Métricas del Mundo Digital", year: 2, term: 4, area: "Negocios y Gestión", hours: 4, requirements: [] },
+    { id: "16", name: "Desarrollo de Productos y Servicios", year: 2, term: 4, area: "Negocios y Gestión", hours: 4, requirements: ["10"] },
+    { id: "17", name: "Taller de Comunicación", year: 2, term: 4, area: "Comunicación y Marketing", hours: 4, requirements: ["04"] },
+    { id: "18", name: "Desarrollo para Dispositivos Múltiples", year: 2, term: 4, area: "Tecnología y Web", hours: 4, requirements: ["13"] },
+
+    // Año 3 — 5.º cuatrimestre / Cierre de carrera (5 materias)
+    { id: "19", name: "Calidad y Servicio al Cliente", year: 3, term: 5, area: "Comunicación y Marketing", hours: 4, requirements: ["16"] },
+    { id: "20", name: "Marketing Digital", year: 3, term: 5, area: "Comunicación y Marketing", hours: 4, requirements: ["17"] },
+    { id: "21", name: "Taller de Práctica Integradora Digital", year: 3, term: 5, area: "Práctica Integradora", hours: 4, requirements: ["16", "17"] },
+    { id: "22", name: "Competencias Emprendedoras", year: 3, term: 5, area: "Negocios y Gestión", hours: 4, requirements: ["14"] },
+    { id: "23", name: "Gestión de Proyectos", year: 3, term: 5, area: "Negocios y Gestión", hours: 4, requirements: ["07", "14"] }
+  ]
+});
+
+// --- src/data/curricula/index.js ---
+/**
+ * Capa de Datos — Registro de Planes de Estudio (Multi-carrera / Multi-universidad)
+ * Permite escalar UNTrack a nuevas tecnicaturas o licenciaturas sin modificar el dominio ni la UI.
+ */
+
+
+const REGISTRY = new Map([
+  [UNPAZ_COMERCIO_ELECTRONICO.id, UNPAZ_COMERCIO_ELECTRONICO]
+]);
+
+const DEFAULT_CURRICULUM_ID = UNPAZ_COMERCIO_ELECTRONICO.id;
+
+function createCurriculumRegistry(extraCurricula = []) {
+  const map = new Map(REGISTRY);
+  for (const curriculum of extraCurricula) {
+    if (curriculum?.id) map.set(curriculum.id, curriculum);
+  }
+  return {
+    list() {
+      return Array.from(map.values());
+    },
+    get(id) {
+      return map.get(id) || map.get(DEFAULT_CURRICULUM_ID);
+    },
+    register(curriculum) {
+      if (!curriculum?.id || !Array.isArray(curriculum.courses)) {
+        throw new Error("Plan de estudios inválido: requiere id y lista de materias.");
+      }
+      map.set(curriculum.id, curriculum);
+    }
+  };
+}
+
+// --- src/domain/courseRules.js ---
+/**
+ * Capa de Dominio — Reglas Académicas y Grafo de Correlatividades
+ * 100% funciones puras sin dependencias del DOM ni del navegador.
+ */
+
+const COURSE_STATUS = Object.freeze({
+  AVAILABLE: "disponible",
+  IN_PROGRESS: "en-curso",
+  REGULARIZED: "regularizada",
+  APPROVED: "aprobada"
+});
+
+const VALID_STATUSES = Object.freeze(Object.values(COURSE_STATUS));
+
+function buildCourseIndex(courses) {
+  return new Map(courses.map((course) => [course.id, course]));
+}
+
+function getCourseStatus(statuses, courseId) {
+  return statuses[courseId] || COURSE_STATUS.AVAILABLE;
+}
+
+function isRequirementSatisfied(statuses, reqId, { allowRegularizedPrereqs = false } = {}) {
+  const st = getCourseStatus(statuses, reqId);
+  if (st === COURSE_STATUS.APPROVED) return true;
+  if (allowRegularizedPrereqs && st === COURSE_STATUS.REGULARIZED) return true;
+  return false;
+}
+
+function areRequirementsMet(course, statuses, options = {}) {
+  return course.requirements.every((reqId) => isRequirementSatisfied(statuses, reqId, options));
+}
+
+function isCourseLocked(course, statuses, options = {}) {
+  return getCourseStatus(statuses, course.id) === COURSE_STATUS.AVAILABLE &&
+    !areRequirementsMet(course, statuses, options);
+}
+
+function getMissingRequirements(course, statuses, options = {}) {
+  return course.requirements.filter((reqId) => !isRequirementSatisfied(statuses, reqId, options));
+}
+
+function getStatusLabel(course, statuses, options = {}) {
+  const status = getCourseStatus(statuses, course.id);
+  if (status === COURSE_STATUS.APPROVED) return "Aprobada";
+  if (status === COURSE_STATUS.REGULARIZED) return "Regularizada";
+  if (status === COURSE_STATUS.IN_PROGRESS) return "En curso";
+  return areRequirementsMet(course, statuses, options) ? "Disponible" : "Bloqueada";
+}
+
+function getAncestors(courseId, courseById, visited = new Set()) {
+  const course = courseById.get(courseId);
+  if (!course) return visited;
+  for (const reqId of course.requirements) {
+    if (!visited.has(reqId)) {
+      visited.add(reqId);
+      getAncestors(reqId, courseById, visited);
+    }
+  }
+  return visited;
+}
+
+function getDescendants(courseId, courses, visited = new Set()) {
+  for (const candidate of courses) {
+    if (candidate.requirements.includes(courseId) && !visited.has(candidate.id)) {
+      visited.add(candidate.id);
+      getDescendants(candidate.id, courses, visited);
+    }
+  }
+  return visited;
+}
+
+function buildUnlockCountMap(courses) {
+  return new Map(courses.map((course) => [course.id, getDescendants(course.id, courses).size]));
+}
+
+function getDirectDependents(courseId, courses) {
+  return courses.filter((candidate) => candidate.requirements.includes(courseId));
+}
+
+/**
+ * Calcula qué materias dependientes perderían sus correlativas si `courseId`
+ * pasa a `nextStatus`. No muta el objeto original.
+ */
+function findAffectedDependents(courseId, nextStatus, courses, statuses, options = {}) {
+  const prevSatisfies = isRequirementSatisfied(statuses, courseId, options);
+  const simulated = { ...statuses, [courseId]: nextStatus };
+  const nextSatisfies = isRequirementSatisfied(simulated, courseId, options);
+
+  if (!prevSatisfies || nextSatisfies) return [];
+
+  const affected = [];
+  const queue = [courseId];
+  const visited = new Set(queue);
+
+  while (queue.length) {
+    const reqId = queue.shift();
+    for (const dependent of getDirectDependents(reqId, courses)) {
+      if (getCourseStatus(simulated, dependent.id) !== COURSE_STATUS.AVAILABLE &&
+          !areRequirementsMet(dependent, simulated, options)) {
+        simulated[dependent.id] = COURSE_STATUS.AVAILABLE;
+        affected.push(dependent.id);
+        if (!visited.has(dependent.id)) {
+          visited.add(dependent.id);
+          queue.push(dependent.id);
+        }
+      }
+    }
+  }
+
+  return affected;
+}
+
+/**
+ * Aplica una transición de estado validando correlatividades y limpiando dependientes en cascada.
+ * Retorna `{ ok, reason?, nextStatuses, invalidatedIds }`.
+ */
+function applyStatusTransition(courseId, nextStatus, courses, statuses, options = {}) {
+  const courseById = buildCourseIndex(courses);
+  const course = courseById.get(courseId);
+  if (!course || !VALID_STATUSES.includes(nextStatus)) {
+    return { ok: false, reason: "INVALID_COURSE_OR_STATUS", nextStatuses: statuses, invalidatedIds: [] };
+  }
+
+  if (nextStatus !== COURSE_STATUS.AVAILABLE && !areRequirementsMet(course, statuses, options)) {
+    return { ok: false, reason: "MISSING_PREREQUISITES", nextStatuses: statuses, invalidatedIds: [] };
+  }
+
+  const invalidatedIds = findAffectedDependents(courseId, nextStatus, courses, statuses, options);
+  const nextStatuses = { ...statuses, [courseId]: nextStatus };
+  for (const depId of invalidatedIds) {
+    nextStatuses[depId] = COURSE_STATUS.AVAILABLE;
+  }
+
+  return { ok: true, nextStatuses, invalidatedIds };
+}
+
+// --- src/domain/analytics.js ---
+/**
+ * Capa de Dominio — Métricas Académicas, Recomendaciones y Logros
+ * 100% funciones puras sin dependencias externas.
+ */
+
+
+function percent(count, total) {
+  if (!total) return 0;
+  return Math.round((count / total) * 100);
+}
+
+function getCoursesByStatus(courses, statuses, targetStatus) {
+  return courses.filter((course) => getCourseStatus(statuses, course.id) === targetStatus);
+}
+
+function calculateGPA(courses, statuses, details) {
+  const grades = getCoursesByStatus(courses, statuses, COURSE_STATUS.APPROVED)
+    .map((course) => Number(details[course.id]?.grade))
+    .filter((value) => Number.isFinite(value) && value >= 1 && value <= 10);
+
+  if (!grades.length) return null;
+  const sum = grades.reduce((acc, value) => acc + value, 0);
+  const raw = sum / grades.length;
+  return {
+    raw,
+    formatted: raw.toFixed(2).replace(".", ","),
+    count: grades.length
+  };
+}
+
+function calculateYearStats(courses, statuses, year) {
+  const scoped = courses.filter((course) => course.year === year);
+  const approved = scoped.filter((c) => getCourseStatus(statuses, c.id) === COURSE_STATUS.APPROVED).length;
+  const inProgress = scoped.filter((c) => getCourseStatus(statuses, c.id) === COURSE_STATUS.IN_PROGRESS).length;
+  const regularized = scoped.filter((c) => getCourseStatus(statuses, c.id) === COURSE_STATUS.REGULARIZED).length;
+  return {
+    year,
+    courses: scoped,
+    approved,
+    inProgress,
+    regularized,
+    percentage: percent(approved, scoped.length)
+  };
+}
+
+function calculateCareerSummary(curriculum, statuses, details, options = {}) {
+  const { courses, officialHours, years } = curriculum;
+  const total = courses.length;
+  const approvedList = getCoursesByStatus(courses, statuses, COURSE_STATUS.APPROVED);
+  const inProgressList = getCoursesByStatus(courses, statuses, COURSE_STATUS.IN_PROGRESS);
+  const regularizedList = getCoursesByStatus(courses, statuses, COURSE_STATUS.REGULARIZED);
+  const blockedList = courses.filter(
+    (c) => getCourseStatus(statuses, c.id) === COURSE_STATUS.AVAILABLE && !areRequirementsMet(c, statuses, options)
+  );
+
+  return {
+    total,
+    approved: approvedList.length,
+    inProgress: inProgressList.length,
+    regularized: regularizedList.length,
+    blocked: blockedList.length,
+    percentage: percent(approvedList.length, total),
+    estimatedHours: Math.round((approvedList.length / Math.max(1, total)) * officialHours),
+    officialHours,
+    weeklyHours: inProgressList.reduce((acc, c) => acc + (c.hours || 4), 0),
+    gpa: calculateGPA(courses, statuses, details),
+    byYear: years.map((year) => calculateYearStats(courses, statuses, year))
+  };
+}
+
+function getRecommendedNextCourses(courses, statuses, options = {}, limit = 4) {
+  const unlockMap = buildUnlockCountMap(courses);
+  return courses
+    .filter((course) => getCourseStatus(statuses, course.id) === COURSE_STATUS.AVAILABLE && areRequirementsMet(course, statuses, options))
+    .sort((a, b) => {
+      const impactDiff = unlockMap.get(b.id) - unlockMap.get(a.id);
+      if (impactDiff !== 0) return impactDiff;
+      if (a.term !== b.term) return a.term - b.term;
+      return Number(a.id) - Number(b.id);
+    })
+    .slice(0, limit);
+}
+
+function matchesStatusFilter(course, filter, statuses, options = {}) {
+  const status = getCourseStatus(statuses, course.id);
+  const unlocked = areRequirementsMet(course, statuses, options);
+  switch (filter) {
+    case "todas": return true;
+    case "aprobadas": return status === COURSE_STATUS.APPROVED;
+    case "regularizadas": return status === COURSE_STATUS.REGULARIZED;
+    case "en-curso": return status === COURSE_STATUS.IN_PROGRESS;
+    case "disponibles": return status === COURSE_STATUS.AVAILABLE && unlocked;
+    case "bloqueadas": return status === COURSE_STATUS.AVAILABLE && !unlocked;
+    default: return true;
+  }
+}
+
+function matchesSearchQuery(course, query) {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return true;
+  return (
+    course.id.toLowerCase().includes(q) ||
+    course.name.toLowerCase().includes(q) ||
+    String(course.area || "").toLowerCase().includes(q)
+  );
+}
+
+function evaluateAchievements(curriculum, statuses) {
+  const { courses } = curriculum;
+  const total = courses.length;
+  const approved = getCoursesByStatus(courses, statuses, COURSE_STATUS.APPROVED);
+  const count = approved.length;
+  const y1 = calculateYearStats(courses, statuses, 1);
+  const y2 = calculateYearStats(courses, statuses, 2);
+
+  return [
+    { id: "first-step", title: "Primer paso", description: "Aprobaste tu primera materia.", unlocked: count >= 1 },
+    { id: "quarter", title: "Cuarto del camino", description: "Alcanzaste el 25% de la carrera.", unlocked: count >= Math.ceil(total * 0.25) },
+    { id: "year-1", title: "Primer año completo", description: `Aprobaste las ${y1.courses.length} materias de 1.º año.`, unlocked: y1.courses.length > 0 && y1.approved === y1.courses.length },
+    { id: "halfway", title: "Mitad del camino", description: "Alcanzaste el 50% de la carrera.", unlocked: count >= Math.ceil(total * 0.5) },
+    { id: "correlatives", title: "Experto/a en correlativas", description: "Aprobaste una materia con 2+ correlativas.", unlocked: approved.some((c) => c.requirements.length >= 2) },
+    { id: "year-2", title: "Segundo año completo", description: `Aprobaste las ${y2.courses.length} materias de 2.º año.`, unlocked: y2.courses.length > 0 && y2.approved === y2.courses.length },
+    { id: "three-quarters", title: "Tres cuartos", description: "Superaste el 75% del plan.", unlocked: count >= Math.ceil(total * 0.75) },
+    { id: "graduate", title: "Egresado/a", description: `Completaste las ${total} materias del plan.`, unlocked: count === total && total > 0 }
+  ];
+}
+
+function getMilestoneThresholds(totalCourses) {
+  return [
+    Math.ceil(totalCourses * 0.25),
+    Math.ceil(totalCourses * 0.5),
+    Math.ceil(totalCourses * 0.75),
+    totalCourses
+  ];
+}
+
+// --- src/domain/stateSchema.js ---
+/**
+ * Capa de Dominio — Esquema de Estado y Sanitización
+ * Garantiza integridad de datos independientemente de la fuente (localStorage, JSON, URL, nube).
+ */
+
+
+const SCHEMA_VERSION = 2;
+
+function createDefaultState(curriculumId, currentYear = new Date().getFullYear()) {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    curriculumId,
+    statuses: {},
+    details: {},
+    profile: {
+      name: "",
+      startYear: String(currentYear)
+    },
+    settings: {
+      darkMode: false,
+      highContrast: false,
+      fontSize: "medium",
+      allowRegularizedPrereqs: false,
+      reduceMotion: false
+    },
+    dismissedWelcome: false,
+    onboardingComplete: false
+  };
+}
+
+function sanitizeCourseDetail(detail) {
+  if (!detail || typeof detail !== "object") {
+    return { grade: "", term: "", note: "" };
+  }
+  const hasGrade = detail.grade !== "" && detail.grade !== null && detail.grade !== undefined;
+  const gradeNum = hasGrade ? Number(detail.grade) : null;
+  const validGrade = gradeNum !== null && Number.isFinite(gradeNum) && gradeNum >= 1 && gradeNum <= 10;
+
+  return {
+    grade: validGrade ? String(Math.round(gradeNum * 10) / 10) : "",
+    term: typeof detail.term === "string" ? detail.term.trim().slice(0, 30) : "",
+    note: typeof detail.note === "string" ? detail.note.trim().slice(0, 400) : ""
+  };
+}
+
+function sanitizeState(raw, curriculum) {
+  const base = createDefaultState(curriculum.id);
+  if (!raw || typeof raw !== "object") return base;
+
+  const validCourseIds = new Set(curriculum.courses.map((c) => c.id));
+
+  const statuses = {};
+  for (const [id, status] of Object.entries(raw.statuses || {})) {
+    if (validCourseIds.has(id) && VALID_STATUSES.includes(status)) {
+      statuses[id] = status;
+    }
+  }
+
+  const details = {};
+  for (const [id, detail] of Object.entries(raw.details || {})) {
+    if (!validCourseIds.has(id)) continue;
+    const clean = sanitizeCourseDetail(detail);
+    if (clean.grade || clean.term || clean.note) {
+      details[id] = clean;
+    }
+  }
+
+  const fontSize = ["small", "medium", "large"].includes(raw.settings?.fontSize)
+    ? raw.settings.fontSize
+    : "medium";
+
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    curriculumId: typeof raw.curriculumId === "string" ? raw.curriculumId : curriculum.id,
+    statuses,
+    details,
+    profile: {
+      name: typeof raw.profile?.name === "string" ? raw.profile.name.trim().slice(0, 50) : "",
+      startYear: String(raw.profile?.startYear || base.profile.startYear)
+    },
+    settings: {
+      darkMode: Boolean(raw.settings?.darkMode),
+      highContrast: Boolean(raw.settings?.highContrast),
+      fontSize,
+      allowRegularizedPrereqs: Boolean(raw.settings?.allowRegularizedPrereqs),
+      reduceMotion: Boolean(raw.settings?.reduceMotion)
+    },
+    dismissedWelcome: Boolean(raw.dismissedWelcome),
+    onboardingComplete: Boolean(raw.onboardingComplete)
+  };
+}
+
+// --- src/infrastructure/storageAdapter.js ---
+/**
+ * Capa de Infraestructura — Adaptadores de Persistencia (StoragePort)
+ *
+ * Contrato StoragePort:
+ *   - load(): object | null
+ *   - save(state): { ok: boolean, error?: Error }
+ *   - clear(): void
+ *   - getSessionFlag(key): boolean
+ *   - setSessionFlag(key, value): void
+ *
+ * Para migrar en el futuro a Firestore, IndexedDB o API REST,
+ * creá un nuevo adaptador con esta misma interfaz e inyectalo en `src/main.js`.
+ */
+
+function createLocalStorageAdapter({
+  storageKey = "untrack-v2",
+  legacyKeys = ["untrack-v1"]
+} = {}) {
+  return {
+    load() {
+      try {
+        let raw = window.localStorage.getItem(storageKey);
+        if (!raw) {
+          for (const legacyKey of legacyKeys) {
+            raw = window.localStorage.getItem(legacyKey);
+            if (raw) break;
+          }
+        }
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        console.error("UNTrack StorageAdapter: error al leer localStorage.", error);
+        return null;
+      }
+    },
+
+    save(state) {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(state));
+        return { ok: true };
+      } catch (error) {
+        console.error("UNTrack StorageAdapter: error al guardar en localStorage.", error);
+        return { ok: false, error };
+      }
+    },
+
+    clear() {
+      try {
+        window.localStorage.removeItem(storageKey);
+        for (const legacyKey of legacyKeys) {
+          window.localStorage.removeItem(legacyKey);
+        }
+      } catch (error) {
+        console.error("UNTrack StorageAdapter: error al limpiar localStorage.", error);
+      }
+    },
+
+    getSessionFlag(key) {
+      try {
+        return Boolean(window.sessionStorage.getItem(key));
+      } catch {
+        return false;
+      }
+    },
+
+    setSessionFlag(key, value) {
+      try {
+        window.sessionStorage.setItem(key, value ? "true" : "");
+      } catch {
+        // Ignorar en navegadores con sessionStorage restringido
+      }
+    }
+  };
+}
+
+/**
+ * Adaptador en memoria para pruebas unitarias (Node.js) o modo efímero.
+ */
+function createMemoryStorageAdapter(initialData = null) {
+  let store = initialData ? structuredClone(initialData) : null;
+  const session = new Map();
+
+  return {
+    load() {
+      return store ? structuredClone(store) : null;
+    },
+    save(state) {
+      store = structuredClone(state);
+      return { ok: true };
+    },
+    clear() {
+      store = null;
+    },
+    getSessionFlag(key) {
+      return Boolean(session.get(key));
+    },
+    setSessionFlag(key, value) {
+      session.set(key, Boolean(value));
+    }
+  };
+}
+
+// --- src/infrastructure/shareCodec.js ---
+/**
+ * Capa de Infraestructura — Serialización, Enlaces de Sincronización y Mensajes Compartibles
+ * Compatible tanto con navegadores modernos como con Node.js (pruebas unitarias).
+ */
+
+
+
+
+function toBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fromBase64Url(b64url) {
+  let b64 = String(b64url).replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  const binary = atob(b64);
+  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeProgressToHash(state) {
+  const compact = {
+    v: SCHEMA_VERSION,
+    c: state.curriculumId,
+    s: state.statuses,
+    d: state.details,
+    p: state.profile
+  };
+  return toBase64Url(JSON.stringify(compact));
+}
+
+function decodeProgressFromHash(hashStr, curriculum, currentSettings = {}) {
+  const match = String(hashStr || "").match(/#u=([A-Za-z0-9\-_]+)/);
+  if (!match) return null;
+  try {
+    const parsed = JSON.parse(fromBase64Url(match[1]));
+    return sanitizeState({
+      curriculumId: parsed.c || parsed.curriculumId || curriculum.id,
+      statuses: parsed.s || parsed.statuses || {},
+      details: parsed.d || parsed.details || {},
+      profile: parsed.p || parsed.profile || {},
+      settings: currentSettings,
+      dismissedWelcome: true,
+      onboardingComplete: true
+    }, curriculum);
+  } catch {
+    return null;
+  }
+}
+
+function createBackupEnvelope(state, curriculum) {
+  return {
+    app: "UNTrack",
+    version: SCHEMA_VERSION,
+    curriculumId: curriculum.id,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+}
+
+function parseBackupEnvelope(jsonText, curriculum) {
+  const parsed = JSON.parse(String(jsonText || "{}"));
+  const raw = parsed && typeof parsed === "object" && parsed.data ? parsed.data : parsed;
+  return sanitizeState(raw, curriculum);
+}
+
+function formatWhatsAppSummary(curriculum, state) {
+  const options = { allowRegularizedPrereqs: state.settings.allowRegularizedPrereqs };
+  const summary = calculateCareerSummary(curriculum, state.statuses, state.details, options);
+  const inProg = getCoursesByStatus(curriculum.courses, state.statuses, COURSE_STATUS.IN_PROGRESS);
+  const next = getRecommendedNextCourses(curriculum.courses, state.statuses, options, 3)
+    .map((c) => `${c.id} ${c.name}`)
+    .join(", ");
+
+  return [
+    `🎓 *Mi avance en ${curriculum.degreeShort} (${curriculum.institution}) — UNTrack*`,
+    `✅ Aprobadas: ${summary.approved}/${summary.total} (${summary.percentage}%)`,
+    `⏱️ En curso: ${inProg.length}${inProg.length ? ` (${inProg.map((c) => c.name).join(", ")})` : ""}`,
+    summary.regularized ? `📌 Finales pendientes: ${summary.regularized}` : null,
+    summary.gpa ? `⭐ Promedio: ${summary.gpa.formatted} (${summary.gpa.count} ${summary.gpa.count === 1 ? "nota" : "notas"})` : null,
+    next ? `🚀 Próximas recomendadas: ${next}` : null
+  ].filter(Boolean).join("\n");
+}
+
+function formatInviteMessage(curriculum, appUrl) {
+  const linkLine = appUrl && appUrl.startsWith("http")
+    ? appUrl
+    : "[pegá acá el link o adjuntá el archivo UNTrack-portable.html]";
+
+  return [
+    `👋 ¡Hola grupo! Les comparto *UNTrack*, una app gratuita hecha para nuestra carrera (*${curriculum.degree} — ${curriculum.institution}*, ${curriculum.resolution}).`,
+    "",
+    "¿Qué podés hacer?",
+    "✅ Marcar materias aprobadas, en curso y regularizadas (finales pendientes)",
+    "🔗 Ver el mapa interactivo de correlatividades por cuatrimestre",
+    "⭐ Cargar tus notas y calcular tu promedio",
+    "🔒 No pide cuenta ni contraseña: todo se guarda en tu celular o compu",
+    "",
+    `📲 Abrila acá: ${linkLine}`
+  ].join("\n");
+}
+
+// --- src/infrastructure/browserIO.js ---
+/**
+ * Capa de Infraestructura — I/O del Navegador (Portapapeles y Archivos)
+ * Aísla las APIs del navegador del resto de la aplicación.
+ */
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
+function downloadJsonFile(filename, payload) {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function readTextFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(reader.error || new Error("No se pudo leer el archivo."));
+    reader.readAsText(file);
+  });
+}
+
+// --- src/application/untrackService.js ---
+/**
+ * Capa de Aplicación — Servicio Principal de UNTrack (Casos de Uso + Store Reactivo)
+ *
+ * Orquesta las reglas puras del Dominio y los adaptadores de Infraestructura
+ * mediante Inyección de Dependencias. No accede directamente al DOM.
+ */
+
+
+
+
+function createUNTrackService({ storage, curriculumRegistry, initialCurriculumId }) {
+  const listeners = new Set();
+  const initialRaw = storage.load();
+  const activeCurriculumId = initialRaw?.curriculumId || initialCurriculumId;
+  let curriculum = curriculumRegistry.get(activeCurriculumId);
+  let courseById = buildCourseIndex(curriculum.courses);
+  let unlockCountById = buildUnlockCountMap(curriculum.courses);
+  let state = initialRaw ? sanitizeState(initialRaw, curriculum) : createDefaultState(curriculum.id);
+
+  function notify(eventMeta = {}) {
+    for (const listener of listeners) {
+      listener(getSnapshot(), eventMeta);
+    }
+  }
+
+  function persist() {
+    return storage.save(state);
+  }
+
+  function getRuleOptions() {
+    return { allowRegularizedPrereqs: Boolean(state.settings.allowRegularizedPrereqs) };
+  }
+
+  function getSnapshot() {
+    const options = getRuleOptions();
+    return {
+      state,
+      curriculum,
+      curricula: curriculumRegistry.list(),
+      courseById,
+      unlockCountById,
+      ruleOptions: options,
+      summary: calculateCareerSummary(curriculum, state.statuses, state.details, options),
+      achievements: evaluateAchievements(curriculum, state.statuses),
+      recommended: getRecommendedNextCourses(curriculum.courses, state.statuses, options, 4)
+    };
+  }
+
+  return {
+    getSnapshot,
+
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+
+    getCourse(courseId) {
+      return courseById.get(courseId) || null;
+    },
+
+    getCourseDetail(courseId) {
+      return state.details[courseId] || { grade: "", term: "", note: "" };
+    },
+
+    previewAffectedDependents(courseId, nextStatus) {
+      return findAffectedDependents(courseId, nextStatus, curriculum.courses, state.statuses, getRuleOptions());
+    },
+
+    updateCourse(courseId, nextStatus, detailPatch = null) {
+      const course = courseById.get(courseId);
+      if (!course) return { ok: false, reason: "INVALID_COURSE" };
+
+      const prevStatus = getCourseStatus(state.statuses, courseId);
+      const prevApproved = getCoursesByStatus(curriculum.courses, state.statuses, COURSE_STATUS.APPROVED).length;
+
+      const transition = applyStatusTransition(
+        courseId,
+        nextStatus,
+        curriculum.courses,
+        state.statuses,
+        getRuleOptions()
+      );
+      if (!transition.ok) return transition;
+
+      const nextDetails = { ...state.details };
+      if (detailPatch !== null) {
+        const clean = sanitizeCourseDetail(detailPatch);
+        if (clean.grade || clean.term || clean.note) {
+          nextDetails[courseId] = clean;
+        } else {
+          delete nextDetails[courseId];
+        }
+      }
+
+      state = {
+        ...state,
+        statuses: transition.nextStatuses,
+        details: nextDetails
+      };
+      const saveResult = persist();
+
+      const nextApproved = getCoursesByStatus(curriculum.courses, state.statuses, COURSE_STATUS.APPROVED).length;
+      const newlyApproved = nextStatus === COURSE_STATUS.APPROVED && prevStatus !== COURSE_STATUS.APPROVED;
+      const milestones = getMilestoneThresholds(curriculum.courses.length);
+      const hitMilestone = newlyApproved && milestones.includes(nextApproved) && nextApproved !== prevApproved;
+
+      notify({ type: "COURSE_UPDATED", courseId, newlyApproved, hitMilestone });
+
+      return {
+        ok: true,
+        course,
+        newlyApproved,
+        hitMilestone,
+        completedPercent: percent(nextApproved, curriculum.courses.length),
+        invalidatedIds: transition.invalidatedIds,
+        storageError: !saveResult.ok
+      };
+    },
+
+    updateProfile({ name, startYear }) {
+      state = {
+        ...state,
+        profile: {
+          name: String(name || "").trim().slice(0, 50),
+          startYear: String(startYear || new Date().getFullYear())
+        }
+      };
+      const saveResult = persist();
+      notify({ type: "PROFILE_UPDATED" });
+      return { ok: true, storageError: !saveResult.ok };
+    },
+
+    updateSetting(key, value) {
+      if (!(key in state.settings)) return { ok: false };
+      state = {
+        ...state,
+        settings: {
+          ...state.settings,
+          [key]: key === "fontSize"
+            ? (["small", "medium", "large"].includes(value) ? value : "medium")
+            : Boolean(value)
+        }
+      };
+      const saveResult = persist();
+      notify({ type: "SETTING_UPDATED", key });
+      return { ok: true, storageError: !saveResult.ok };
+    },
+
+    dismissWelcome() {
+      state = { ...state, dismissedWelcome: true };
+      persist();
+      notify({ type: "WELCOME_DISMISSED" });
+    },
+
+    shouldShowOnboarding() {
+      return !state.onboardingComplete && !storage.getSessionFlag("untrack-onboarding-seen");
+    },
+
+    completeOnboarding() {
+      state = { ...state, onboardingComplete: true };
+      persist();
+      storage.setSessionFlag("untrack-onboarding-seen", true);
+      notify({ type: "ONBOARDING_COMPLETED" });
+    },
+
+    replaceState(nextRawState) {
+      const targetCurriculum = curriculumRegistry.get(nextRawState?.curriculumId || curriculum.id);
+      curriculum = targetCurriculum;
+      courseById = buildCourseIndex(curriculum.courses);
+      unlockCountById = buildUnlockCountMap(curriculum.courses);
+      state = sanitizeState(nextRawState, curriculum);
+      const saveResult = persist();
+      notify({ type: "STATE_REPLACED" });
+      return { ok: true, storageError: !saveResult.ok };
+    },
+
+    resetAll() {
+      storage.clear();
+      state = {
+        ...createDefaultState(curriculum.id),
+        onboardingComplete: true
+      };
+      persist();
+      notify({ type: "STATE_RESET" });
+    }
+  };
+}
+
+// --- src/presentation/icons.js ---
+/**
+ * Capa de Presentación — Biblioteca de íconos SVG inline
+ */
+
+const ICONS = Object.freeze({
+  home: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>',
+  plan: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+  graph: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7.2 10.6 15.8M16.7 7.2 13.4 15.8M7.5 6h9"/></svg>',
+  profile: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>',
+  check: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  clock: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bookmark: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>',
+  lock: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  book: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>',
+  award: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/></svg>',
+  search: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  plus: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  share: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  download: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+  upload: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+  print: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>',
+  link: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.9"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L13 19.1"/></svg>',
+  sparkle: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.3 9.7 21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3z"/></svg>',
+  note: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12l-4 4H4V4z"/><path d="M8 9h8M8 13h5"/></svg>',
+  arrowRight: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+  external: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 14 20 4M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+  info: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  chevron: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+});
+
+// --- src/presentation/helpers.js ---
+/**
+ * Capa de Presentación — Helpers visuales, mapeo de estados a clases y notificaciones
+ */
+
+
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+}
+
+function getStatusIcon(course, statuses, options) {
+  const status = getCourseStatus(statuses, course.id);
+  if (status === COURSE_STATUS.APPROVED) return ICONS.check;
+  if (status === COURSE_STATUS.REGULARIZED) return ICONS.bookmark;
+  if (status === COURSE_STATUS.IN_PROGRESS) return ICONS.clock;
+  return areRequirementsMet(course, statuses, options) ? ICONS.book : ICONS.lock;
+}
+
+function getStatusClass(course, statuses, options) {
+  const status = getCourseStatus(statuses, course.id);
+  if (status === COURSE_STATUS.APPROVED) return "is-approved";
+  if (status === COURSE_STATUS.REGULARIZED) return "is-regular";
+  if (status === COURSE_STATUS.IN_PROGRESS) return "is-in-progress";
+  return areRequirementsMet(course, statuses, options) ? "" : "is-locked";
+}
+
+function getStatusTagClass(course, statuses, options) {
+  const status = getCourseStatus(statuses, course.id);
+  if (status === COURSE_STATUS.APPROVED) return "tag-success";
+  if (status === COURSE_STATUS.REGULARIZED) return "tag-regular";
+  if (status === COURSE_STATUS.IN_PROGRESS) return "tag-course";
+  return areRequirementsMet(course, statuses, options) ? "" : "tag-blocked";
+}
+
+function formatPrerequisitesText(course, courseById) {
+  if (!course.requirements.length) return "Sin correlatividades";
+  return course.requirements
+    .map((id) => `${courseById.get(id)?.name || id} (${id})`)
+    .join(" · ");
+}
+
+function showToast(toastRegion, message) {
+  if (!toastRegion) return;
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  toast.textContent = message;
+  toastRegion.append(toast);
+  window.setTimeout(() => toast.remove(), 4200);
+}
+
+function triggerCelebration(layer) {
+  if (!layer) return;
+  const colors = ["#0f3a66", "#0277a8", "#0d6e48", "#f59e0b", "#38bdf8"];
+  for (let i = 0; i < 36; i += 1) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[i % colors.length];
+    piece.style.animationDelay = `${Math.random() * 0.45}s`;
+    piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+    layer.append(piece);
+    window.setTimeout(() => piece.remove(), 2200);
+  }
+}
+
+// --- src/presentation/views/homeView.js ---
+/**
+ * Capa de Presentación — Vista de Inicio (Home)
+ */
+
+
+
+function renderHomeView(snapshot, uiState) {
+  const { state, curriculum, summary, recommended, unlockCountById } = snapshot;
+  const name = state.profile.name.trim();
+  const circumference = 326.7;
+  const offset = circumference - (summary.percentage / 100) * circumference;
+
+  const yearCards = summary.byYear.map((stats) => {
+    const termsInYear = curriculum.terms.filter((t) => t.year === stats.year);
+    const termLabel = termsInYear.length === 1 ? termsInYear[0].label.split("·")[0].trim() : `${termsInYear.length} cuatrimestres`;
+    return `<button class="year-card card" type="button" data-select-year="${stats.year}" aria-label="Ver Año ${stats.year}: ${stats.approved} de ${stats.courses.length} materias aprobadas">
+      <div class="year-topline">
+        <div><h3>Año ${stats.year}</h3><small class="subheading">${escapeHtml(termLabel)}</small></div>
+        <span class="year-count tabular">${stats.approved}/${stats.courses.length}</span>
+      </div>
+      <div class="year-progress-label"><span>Progreso del año</span><span class="tabular">${stats.percentage}%</span></div>
+      <div class="bar-track" role="progressbar" aria-label="Progreso del Año ${stats.year}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${stats.percentage}">
+        <div class="bar-fill" style="width:${stats.percentage}%"></div>
+      </div>
+      <div class="year-footer">
+        <span>${stats.inProgress} en curso${stats.regularized ? ` · ${stats.regularized} reg.` : ""}</span>
+        <span class="year-cta">Ver materias →</span>
+      </div>
+    </button>`;
+  }).join("");
+
+  const nextCardsHtml = recommended.length
+    ? `<div class="next-grid">${recommended.map((course) => {
+        const unlocks = unlockCountById.get(course.id) || 0;
+        const termMeta = curriculum.terms.find((t) => t.term === course.term);
+        return `<button class="next-card card" type="button" data-course="${course.id}" aria-label="${escapeHtml(course.name)}, Disponible. Abrir detalle.">
+          <span class="subject-code tabular" aria-hidden="true">${course.id}</span>
+          <span class="next-copy">
+            <strong>${escapeHtml(course.name)}</strong>
+            <small>Año ${course.year} · ${escapeHtml(termMeta?.label || "")} · ${course.hours} h/sem</small>
+            <span class="next-badges">
+              ${unlocks > 0 ? `<span class="tag tag-impact">${ICONS.sparkle} Destraba ${unlocks} ${unlocks === 1 ? "materia" : "materias"}</span>` : `<span class="tag">Sin bloqueos posteriores</span>`}
+              <span class="tag">${escapeHtml(course.area)}</span>
+            </span>
+          </span>
+          <span class="year-cta" aria-hidden="true">${ICONS.arrowRight}</span>
+        </button>`;
+      }).join("")}</div>`
+    : `<div class="empty-state">${summary.approved === summary.total
+        ? `¡Felicitaciones! Completaste las ${summary.total} materias del plan de ${escapeHtml(curriculum.degreeShort)}.`
+        : "No quedan materias disponibles sin iniciar. Actualizá tus materias en curso o regularizadas para destrabar las siguientes."}</div>`;
+
+  const sharedBanner = uiState.pendingSharedState
+    ? `<div class="shared-banner" role="region" aria-label="Progreso compartido detectado">
+        <div>
+          <strong>Se detectó un enlace con progreso guardado</strong>
+          <p>Incluye ${Object.values(uiState.pendingSharedState.statuses).filter((s) => s === "aprobada").length} materias aprobadas. ¿Querés cargarlo en este dispositivo?</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="button button-sm button-primary" type="button" data-action="apply-shared">Cargar progreso</button>
+          <button class="button button-sm button-outline" type="button" data-action="dismiss-shared">Ignorar</button>
+        </div>
+      </div>`
+    : "";
+
+  return `<section aria-labelledby="home-title">
+    ${sharedBanner}
+    ${!state.dismissedWelcome ? `<div class="welcome-card">
+      <div>
+        <strong>Bienvenido/a a UNTrack · ${escapeHtml(curriculum.degreeShort)} ${escapeHtml(curriculum.institution)}</strong>
+        <p>Registrá tus materias aprobadas, en curso o regularizadas, calculá tu promedio y visualizá qué correlativas destraban más rápido tu carrera.</p>
+      </div>
+      <button class="icon-button" type="button" data-action="dismiss-welcome" aria-label="Cerrar bienvenida">×</button>
+    </div>` : ""}
+
+    <div class="hero-card">
+      <div class="hero-copy">
+        <p class="hero-kicker">${escapeHtml(curriculum.institution)} · ${escapeHtml(curriculum.degreeShort)}</p>
+        <h1 id="home-title">${name ? `¡Hola, ${escapeHtml(name)}!` : "Tu carrera, clara y a tu ritmo."}</h1>
+        <p>Plan oficial de ${summary.total} materias (${escapeHtml(curriculum.resolution)}). Seguí tu avance cuatrimestre a cuatrimestre y planificá tu próxima inscripción.</p>
+        <div class="hero-actions">
+          <button class="button button-light" type="button" data-action="open-add">${ICONS.plus} Registrar materia</button>
+          <button class="button button-ghost" type="button" data-page="plan">Ver plan de estudios ${ICONS.arrowRight}</button>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <svg class="progress-ring" viewBox="0 0 120 120" role="img" aria-label="Carrera completada: ${summary.percentage} por ciento">
+          <circle class="progress-track" cx="60" cy="60" r="52"></circle>
+          <circle class="progress-value" cx="60" cy="60" r="52" style="stroke-dashoffset:${offset}"></circle>
+          <g class="ring-text">
+            <text class="progress-number tabular" x="60" y="57">${summary.percentage}%</text>
+            <text class="progress-copy" x="60" y="73">COMPLETADO</text>
+          </g>
+        </svg>
+        <span class="ring-caption tabular">${summary.approved} de ${summary.total} aprobadas</span>
+        <span class="ring-subcaption tabular">~${summary.estimatedHours} / ${summary.officialHours} horas</span>
+      </div>
+    </div>
+
+    <div class="metric-grid" aria-label="Resumen de cursada">
+      <div class="metric-card card">
+        <span class="metric-icon green">${ICONS.check}</span>
+        <div>
+          <strong class="metric-value tabular">${summary.approved}<span>/${summary.total}</span></strong>
+          <span class="metric-label">Materias aprobadas</span>
+        </div>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-icon blue">${ICONS.clock}</span>
+        <div>
+          <strong class="metric-value tabular">${summary.inProgress}</strong>
+          <span class="metric-label">En curso · ${summary.weeklyHours} h/sem</span>
+        </div>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-icon amber">${ICONS.bookmark}</span>
+        <div>
+          <strong class="metric-value tabular">${summary.regularized}</strong>
+          <span class="metric-label">Finales pendientes</span>
+        </div>
+      </div>
+      <div class="metric-card card">
+        <span class="metric-icon">${ICONS.award}</span>
+        <div>
+          <strong class="metric-value tabular">${summary.gpa ? summary.gpa.formatted : "—"}</strong>
+          <span class="metric-label">${summary.gpa ? `Promedio (${summary.gpa.count} ${summary.gpa.count === 1 ? "nota" : "notas"})` : "Promedio (cargá notas)"}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>Tu avance por año</h2>
+        <p class="subheading">Podés cursar materias de cualquier año mientras cumplas sus correlatividades.</p>
+      </div>
+      <button class="text-link" type="button" data-page="plan">Ver las ${summary.total} materias ${ICONS.arrowRight}</button>
+    </div>
+    <div class="year-grid">${yearCards}</div>
+
+    <div class="section-heading">
+      <div>
+        <h2>Recomendadas para tu próximo cuatrimestre</h2>
+        <p class="subheading">Priorizadas según cuántas materias posteriores destraban en el plan.</p>
+      </div>
+      <button class="text-link" type="button" data-page="correlativas">Explorar mapa completo ${ICONS.arrowRight}</button>
+    </div>
+    ${nextCardsHtml}
+
+    <details class="career-info-card card">
+      <summary>
+        <span>Sobre la ${escapeHtml(curriculum.degree)} (${escapeHtml(curriculum.institution)})</span>
+        ${ICONS.chevron}
+      </summary>
+      <div class="career-info-grid">
+        <div>
+          <h3>Alcance del título</h3>
+          <p>${escapeHtml(curriculum.scope)}</p>
+        </div>
+        <div>
+          <h3>Perfil del egresado</h3>
+          <p>${escapeHtml(curriculum.graduateProfile)}</p>
+        </div>
+      </div>
+      <div class="career-facts">
+        <span class="tag">Título: ${escapeHtml(curriculum.degreeTitle)}</span>
+        <span class="tag">Duración: ${escapeHtml(curriculum.durationLabel)}</span>
+        <span class="tag">Carga total: ${curriculum.officialHours} hs</span>
+        <span class="tag">Modalidad: ${escapeHtml(curriculum.modality)}</span>
+      </div>
+    </details>
+
+    <p class="data-note">Tu progreso se guarda localmente en este navegador (sin cuenta ni envío de datos a servidores). Podés exportar tu respaldo o generar un enlace de sincronización desde <strong>Perfil y compartir</strong>. UNTrack no reemplaza la información oficial de SIU Guaraní ni las confirmaciones de la ${escapeHtml(curriculum.institution)}.</p>
+  </section>`;
+}
+
+// --- src/presentation/views/planView.js ---
+/**
+ * Capa de Presentación — Vista de Plan de Estudios (Roadmap)
+ */
+
+
+
+
+
+function renderSubjectCard(course, snapshot) {
+  const { state, courseById, unlockCountById, ruleOptions } = snapshot;
+  const status = getCourseStatus(state.statuses, course.id);
+  const locked = isCourseLocked(course, state.statuses, ruleOptions);
+  const details = state.details[course.id] || { grade: "", term: "", note: "" };
+  const unlocks = unlockCountById.get(course.id) || 0;
+  const label = getStatusLabel(course, state.statuses, ruleOptions);
+
+  return `<button class="subject-card ${getStatusClass(course, state.statuses, ruleOptions)}" type="button" data-course="${course.id}" aria-label="Materia ${course.id}: ${escapeHtml(course.name)}. Estado: ${label}.${locked ? ` Requiere: ${formatPrerequisitesText(course, courseById)}.` : ""} Abrir detalle.">
+    <span class="subject-code tabular" aria-hidden="true">${course.id}</span>
+    <span class="subject-copy">
+      <span class="subject-copy-title">
+        <strong>${escapeHtml(course.name)}</strong>
+        ${details.note ? `<span class="tag" title="Tiene notas personales">${ICONS.note} Apuntes</span>` : ""}
+      </span>
+      <span class="subject-meta">
+        <span>${course.hours} h/sem</span>
+        <span>${escapeHtml(course.area)}</span>
+        ${details.term ? `<span>${escapeHtml(details.term)}</span>` : ""}
+        ${course.requirements.length ? `<span>Req: ${course.requirements.join(", ")}</span>` : "<span>Sin correlativas</span>"}
+        ${unlocks > 0 ? `<span>Destraba ${unlocks}</span>` : ""}
+      </span>
+    </span>
+    <span class="subject-right">
+      ${status === COURSE_STATUS.APPROVED && details.grade ? `<span class="grade-pill tabular">Nota ${escapeHtml(details.grade)}</span>` : ""}
+      <span class="subject-state">${getStatusIcon(course, state.statuses, ruleOptions)} ${label}</span>
+    </span>
+  </button>`;
+}
+
+function renderPlanView(snapshot, uiState) {
+  const { state, curriculum, summary, ruleOptions } = snapshot;
+  const { selectedYear, activeFilter, searchQuery } = uiState;
+
+  const scopedByYear = selectedYear === 0
+    ? curriculum.courses
+    : curriculum.courses.filter((c) => c.year === selectedYear);
+
+  const scopedBySearch = scopedByYear.filter((c) => matchesSearchQuery(c, searchQuery));
+
+  const filterDefs = [
+    ["todas", "Todas"],
+    ["disponibles", "Disponibles"],
+    ["en-curso", "En curso"],
+    ["regularizadas", "Regularizadas"],
+    ["aprobadas", "Aprobadas"],
+    ["bloqueadas", "Bloqueadas"]
+  ];
+
+  const yearTabs = [
+    { year: 0, label: `Todos · ${curriculum.courses.length}` },
+    ...summary.byYear.map((y) => ({ year: y.year, label: `Año ${y.year} · ${y.courses.length}` }))
+  ].map(({ year, label }) => `
+    <button class="year-tab ${selectedYear === year ? "is-active" : ""}" type="button" data-select-year="${year}" aria-pressed="${selectedYear === year}">
+      ${label}
+    </button>`).join("");
+
+  const filterChips = filterDefs.map(([id, label]) => {
+    const count = scopedBySearch.filter((c) => matchesStatusFilter(c, id, state.statuses, ruleOptions)).length;
+    return `<button class="filter-chip ${activeFilter === id ? "is-active" : ""}" type="button" data-filter="${id}" aria-pressed="${activeFilter === id}">
+      ${label} <span class="filter-count tabular">${count}</span>
+    </button>`;
+  }).join("");
+
+  const relevantTerms = selectedYear === 0
+    ? curriculum.terms
+    : curriculum.terms.filter((t) => t.year === selectedYear);
+
+  const termSections = relevantTerms.map((termMeta) => {
+    const termCourses = scopedBySearch
+      .filter((c) => c.term === termMeta.term && matchesStatusFilter(c, activeFilter, state.statuses, ruleOptions));
+
+    if (!termCourses.length && (searchQuery.trim() || activeFilter !== "todas")) return "";
+
+    const heading = selectedYear === 0
+      ? `Año ${termMeta.year} · ${termMeta.label}`
+      : termMeta.label;
+
+    return `<section class="term-section" aria-labelledby="term-heading-${termMeta.term}">
+      <h2 id="term-heading-${termMeta.term}" class="term-title">
+        ${escapeHtml(heading)} <small class="tabular">(${termCourses.length})</small>
+      </h2>
+      ${termCourses.length
+        ? `<div class="subject-list">${termCourses.map((c) => renderSubjectCard(c, snapshot)).join("")}</div>`
+        : `<div class="empty-state">No hay materias en esta categoría.</div>`}
+    </section>`;
+  }).join("");
+
+  const hasAnyVisible = termSections.trim().length > 0;
+  const scopeApproved = scopedByYear.filter((c) => getCourseStatus(state.statuses, c.id) === COURSE_STATUS.APPROVED).length;
+
+  return `<section aria-labelledby="plan-title">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Tu hoja de ruta</p>
+        <h1 id="plan-title">Plan de estudios</h1>
+        <p class="subheading">${curriculum.courses.length} materias · ${curriculum.officialHours} horas · ${curriculum.terms.length} cuatrimestres (${escapeHtml(curriculum.institution)} ${escapeHtml(curriculum.resolution)})</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="button button-sm button-outline" href="${escapeHtml(curriculum.pdfPlanUrl)}" target="_blank" rel="noreferrer">Plan oficial (PDF) ${ICONS.external}</a>
+        <a class="button button-sm button-outline" href="${escapeHtml(curriculum.pdfBrochureUrl)}" target="_blank" rel="noreferrer">Folleto carrera ${ICONS.external}</a>
+      </div>
+    </div>
+
+    <div class="plan-controls">
+      <div class="plan-top-controls">
+        <div class="year-tabs" role="group" aria-label="Filtrar materias por año">${yearTabs}</div>
+        <div class="search-wrap">
+          ${ICONS.search}
+          <input id="plan-search" class="search-input" type="search" value="${escapeHtml(searchQuery)}" placeholder="Buscar materia, código o área..." aria-label="Buscar materia por nombre, código o área">
+          ${searchQuery ? `<button class="search-clear" type="button" data-action="clear-search" aria-label="Limpiar búsqueda">×</button>` : ""}
+        </div>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filtrar por estado">${filterChips}</div>
+    </div>
+
+    <div class="plan-note">
+      ${ICONS.info}
+      <span>La distribución en ${curriculum.terms.length} cuatrimestres sigue el diagrama oficial de difusión de la ${escapeHtml(curriculum.institution)}. Tocá cualquier materia (incluso las bloqueadas) para ver sus requisitos, cargar nota o agregar apuntes personales.</span>
+    </div>
+
+    <div class="section-heading" style="margin-top:8px">
+      <div>
+        <h2>${selectedYear === 0 ? "Plan completo" : `Año ${selectedYear}`}</h2>
+        <p class="subheading tabular">${scopeApproved} de ${scopedByYear.length} materias aprobadas · ${percent(scopeApproved, scopedByYear.length)}% completado</p>
+      </div>
+    </div>
+
+    ${hasAnyVisible ? termSections : `<div class="empty-state">No se encontraron materias con ese filtro o búsqueda. <button class="text-link" type="button" data-action="clear-filters">Restablecer filtros</button></div>`}
+
+    <p class="calendar-note">Todas las asignaturas son cuatrimestrales con 4 horas semanales (${escapeHtml(curriculum.resolution)}). Verificá la oferta y fechas de inscripción en SIU Guaraní antes de cursar.</p>
+  </section>`;
+}
+
+// --- src/presentation/views/correlationsView.js ---
+/**
+ * Capa de Presentación — Vista de Correlatividades (Grafo DAG en 5 cuatrimestres + Lista accesible)
+ */
+
+
+
+
+function renderGraphSelectionMarkup(snapshot, selectedGraphCourse) {
+  const { state, curriculum, courseById, unlockCountById, ruleOptions } = snapshot;
+
+  if (!selectedGraphCourse || !courseById.has(selectedGraphCourse)) {
+    return `<strong>Explorá el mapa de correlatividades</strong>
+      <p class="subheading" style="margin-top:4px">Tocá cualquier nodo del diagrama para ver toda su cadena de materias previas y todas las materias que habilita hacia adelante.</p>`;
+  }
+
+  const course = courseById.get(selectedGraphCourse);
+  const termMeta = curriculum.terms.find((t) => t.term === course.term);
+  const directReqs = course.requirements.map((id) => courseById.get(id)).filter(Boolean);
+  const directUnlocks = getDirectDependents(course.id, curriculum.courses);
+  const totalDownstream = unlockCountById.get(course.id) || 0;
+
+  return `
+    <div class="selection-card-head">
+      <div>
+        <span class="eyebrow">Materia ${course.id} · ${escapeHtml(termMeta?.short || "")}</span>
+        <h2 style="margin:0">${escapeHtml(course.name)} <span class="tag ${getStatusTagClass(course, state.statuses, ruleOptions)}" style="vertical-align:middle;margin-left:6px">${getStatusLabel(course, state.statuses, ruleOptions)}</span></h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="button button-sm button-primary" type="button" data-course="${course.id}">Editar estado y nota</button>
+        <button class="button button-sm button-outline" type="button" data-action="clear-graph-selection">Quitar selección</button>
+      </div>
+    </div>
+    <div class="selection-chains">
+      <div class="chain-box">
+        <h3>Requisitos previos directos (${directReqs.length})</h3>
+        ${directReqs.length
+          ? `<div class="chip-list">${directReqs.map((r) => `<button class="course-chip ${getCourseStatus(state.statuses, r.id) === COURSE_STATUS.APPROVED ? "is-approved" : ""}" type="button" data-graph-course="${r.id}">${r.id} · ${escapeHtml(r.name)}</button>`).join("")}</div>`
+          : `<p class="subheading">No requiere materias previas.</p>`}
+      </div>
+      <div class="chain-box">
+        <h3>Habilita directamente (${directUnlocks.length}) · Cadena total (${totalDownstream})</h3>
+        ${directUnlocks.length
+          ? `<div class="chip-list">${directUnlocks.map((u) => `<button class="course-chip ${getCourseStatus(state.statuses, u.id) === COURSE_STATUS.APPROVED ? "is-approved" : ""}" type="button" data-graph-course="${u.id}">${u.id} · ${escapeHtml(u.name)}</button>`).join("")}</div>`
+          : `<p class="subheading">Es materia terminal (no bloquea otras materias).</p>`}
+      </div>
+    </div>`;
+}
+
+function renderCorrelationsView(snapshot, uiState) {
+  const { state, curriculum, summary, courseById, unlockCountById, ruleOptions } = snapshot;
+  const { selectedGraphCourse, graphScale, graphOnlyLinked } = uiState;
+
+  const columns = curriculum.terms.map((termMeta) => {
+    let courses = curriculum.courses.filter((c) => c.term === termMeta.term);
+    if (graphOnlyLinked) {
+      courses = courses.filter((c) => c.requirements.length > 0 || (unlockCountById.get(c.id) || 0) > 0);
+    }
+    return `<div class="graph-column" data-term="${termMeta.term}">
+      <h3 class="graph-column-heading">${escapeHtml(termMeta.short)}</h3>
+      ${courses.map((course) => `<button id="graph-node-${course.id}" class="graph-node ${getStatusClass(course, state.statuses, ruleOptions)}" type="button" data-graph-course="${course.id}" aria-label="Materia ${course.id}: ${escapeHtml(course.name)}, ${getStatusLabel(course, state.statuses, ruleOptions)}">
+        <span class="graph-node-code tabular">${course.id}</span>
+        <span class="graph-node-name">${escapeHtml(course.name)}</span>
+        <span class="graph-node-icon" aria-hidden="true">${getStatusIcon(course, state.statuses, ruleOptions)}</span>
+      </button>`).join("")}
+    </div>`;
+  }).join("");
+
+  return `<section aria-labelledby="correlations-title">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Mapa de dependencias</p>
+        <h1 id="correlations-title">Correlatividades</h1>
+        <p class="subheading">Ordenadas por los ${curriculum.terms.length} cuatrimestres oficiales: todas las flechas avanzan de izquierda a derecha.</p>
+      </div>
+      <button class="button button-sm button-outline" type="button" data-action="show-relation-list">Ver lista accesible ↓</button>
+    </div>
+
+    <div class="dependency-summary">
+      <div class="metric-card card"><span class="metric-icon green">${ICONS.check}</span><div><strong class="metric-value tabular">${summary.approved}</strong><span class="metric-label">Aprobadas</span></div></div>
+      <div class="metric-card card"><span class="metric-icon blue">${ICONS.clock}</span><div><strong class="metric-value tabular">${summary.inProgress}</strong><span class="metric-label">En curso</span></div></div>
+      <div class="metric-card card"><span class="metric-icon amber">${ICONS.bookmark}</span><div><strong class="metric-value tabular">${summary.regularized}</strong><span class="metric-label">Regularizadas</span></div></div>
+      <div class="metric-card card"><span class="metric-icon">${ICONS.lock}</span><div><strong class="metric-value tabular">${summary.blocked}</strong><span class="metric-label">Bloqueadas</span></div></div>
+    </div>
+
+    <div class="card graph-card">
+      <div class="graph-toolbar">
+        <p>Tocá una materia para resaltar su <strong>cadena previa</strong> (ámbar) y todo lo que <strong>destraba</strong> (azul).</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--muted);cursor:pointer">
+            <input type="checkbox" data-action="toggle-linked-only" ${graphOnlyLinked ? "checked" : ""}>
+            Solo con correlativas
+          </label>
+          <div class="zoom-controls" role="group" aria-label="Controles de zoom del mapa">
+            <button type="button" data-zoom="-1" aria-label="Alejar">−</button>
+            <span id="zoom-label" class="tabular">${Math.round(graphScale * 100)}%</span>
+            <button type="button" data-zoom="1" aria-label="Acercar">+</button>
+            <button type="button" data-zoom="0" aria-label="Restablecer zoom">100%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="graph-viewport" id="graph-viewport" tabindex="0" role="region" aria-label="Diagrama de correlatividades por cuatrimestre. Desplazate horizontalmente si es necesario.">
+        <div class="graph-scale-wrap" id="graph-scale-wrap">
+          <div class="graph-stage" id="graph-stage">
+            <svg class="graph-lines" id="graph-lines" viewBox="0 0 1160 560" aria-hidden="true">
+              <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9fb0c6"></path></marker>
+                <marker id="arrow-req" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d97706"></path></marker>
+                <marker id="arrow-unlock" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0277a8"></path></marker>
+              </defs>
+            </svg>
+            ${columns}
+          </div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Leyenda del mapa">
+        <span><i class="legend-approved"></i>Aprobada</span>
+        <span><i class="legend-course"></i>En curso</span>
+        <span><i class="legend-regular"></i>Regularizada</span>
+        <span><i></i>Disponible / Bloqueada</span>
+        <span><i class="legend-req"></i>Cadena previa</span>
+        <span><i class="legend-unlock"></i>Materias que destraba</span>
+      </div>
+    </div>
+
+    <div class="selection-card card" id="graph-selection" aria-live="polite">${renderGraphSelectionMarkup(snapshot, selectedGraphCourse)}</div>
+
+    <div class="section-heading" id="relation-list">
+      <div>
+        <h2>Listado textual de correlatividades</h2>
+        <p class="subheading">Alternativa accesible para lectores de pantalla y consulta rápida en el celular.</p>
+      </div>
+    </div>
+
+    <div class="subject-list">
+      ${curriculum.courses.filter((c) => c.requirements.length).map((course) => `
+        <button class="subject-card ${getStatusClass(course, state.statuses, ruleOptions)}" type="button" data-course="${course.id}">
+          <span class="subject-code tabular">${course.id}</span>
+          <span class="subject-copy">
+            <strong>${escapeHtml(course.name)}</strong>
+            <span class="subject-meta">
+              <span>${course.requirements.map((id) => `Requiere ${id} · ${courseById.get(id)?.name || id}`).map(escapeHtml).join(" + ")}</span>
+            </span>
+          </span>
+          <span class="subject-state">${getStatusIcon(course, state.statuses, ruleOptions)} ${getStatusLabel(course, state.statuses, ruleOptions)}</span>
+        </button>`).join("")}
+    </div>
+
+    <p class="data-note">Correlatividades basadas en la ${escapeHtml(curriculum.resolution)} (${escapeHtml(curriculum.institution)}). Confirmá siempre el régimen vigente de correlatividades para cursar y rendir final en SIU Guaraní.</p>
+  </section>`;
+}
+
+function drawCorrelationsGraph(snapshot, uiState) {
+  const { curriculum, courseById } = snapshot;
+  const { graphScale } = uiState;
+
+  const svg = document.querySelector("#graph-lines");
+  const stage = document.querySelector("#graph-stage");
+  const scaleWrap = document.querySelector("#graph-scale-wrap");
+  if (!svg || !stage || !scaleWrap) return;
+
+  svg.querySelectorAll(".graph-edge").forEach((e) => e.remove());
+
+  const stageW = 1160;
+  let maxBottom = 500;
+  stage.querySelectorAll(".graph-column").forEach((col) => {
+    maxBottom = Math.max(maxBottom, col.offsetTop + col.offsetHeight + 42);
+  });
+
+  stage.style.height = `${maxBottom}px`;
+  svg.style.height = `${maxBottom}px`;
+  svg.setAttribute("viewBox", `0 0 ${stageW} ${maxBottom}`);
+
+  curriculum.courses.forEach((course) => {
+    const to = document.querySelector(`#graph-node-${course.id}`);
+    if (!to) return;
+    const toCol = to.closest(".graph-column");
+
+    course.requirements.forEach((reqId) => {
+      const from = document.querySelector(`#graph-node-${reqId}`);
+      if (!from) return;
+      const fromCol = from.closest(".graph-column");
+      const reqCourse = courseById.get(reqId);
+      const termSpan = course.term - (reqCourse ? reqCourse.term : 0);
+
+      const startX = fromCol.offsetLeft + from.offsetLeft + from.offsetWidth;
+      const startY = fromCol.offsetTop + from.offsetTop + from.offsetHeight / 2;
+      const endX = toCol.offsetLeft + to.offsetLeft;
+      const endY = toCol.offsetTop + to.offsetTop + to.offsetHeight / 2;
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      if (termSpan >= 3) {
+        const laneY = maxBottom - 16;
+        path.setAttribute(
+          "d",
+          `M ${startX} ${startY} C ${startX + 46} ${startY}, ${startX + 36} ${laneY}, ${startX + 95} ${laneY} L ${endX - 80} ${laneY} C ${endX - 30} ${laneY}, ${endX - 38} ${endY}, ${endX - 6} ${endY}`
+        );
+      } else {
+        const dx = Math.max(38, (endX - startX) * 0.44);
+        path.setAttribute("d", `M ${startX} ${startY} C ${startX + dx} ${startY}, ${endX - dx} ${endY}, ${endX - 6} ${endY}`);
+      }
+      path.classList.add("graph-edge");
+      path.dataset.from = reqId;
+      path.dataset.to = course.id;
+      path.setAttribute("marker-end", "url(#arrow)");
+      svg.append(path);
+    });
+  });
+
+  stage.style.transform = `scale(${graphScale})`;
+  scaleWrap.style.width = `${Math.round(stageW * graphScale)}px`;
+  scaleWrap.style.height = `${Math.round(maxBottom * graphScale)}px`;
+
+  const zoomLabel = document.querySelector("#zoom-label");
+  if (zoomLabel) zoomLabel.textContent = `${Math.round(graphScale * 100)}%`;
+
+  updateCorrelationsHighlights(snapshot, uiState.selectedGraphCourse);
+}
+
+function updateCorrelationsHighlights(snapshot, selectedGraphCourse) {
+  const { curriculum, courseById } = snapshot;
+  const sel = selectedGraphCourse;
+  const ancestors = sel ? getAncestors(sel, courseById) : new Set();
+  const descendants = sel ? getDescendants(sel, curriculum.courses) : new Set();
+
+  document.querySelectorAll(".graph-node").forEach((node) => {
+    const id = node.dataset.graphCourse;
+    node.classList.toggle("is-selected", id === sel);
+    node.classList.toggle("is-req-node", Boolean(sel && ancestors.has(id)));
+    node.classList.toggle("is-unlock-node", Boolean(sel && descendants.has(id)));
+    node.classList.toggle("is-dimmed", Boolean(sel && id !== sel && !ancestors.has(id) && !descendants.has(id)));
+  });
+
+  document.querySelectorAll(".graph-edge").forEach((edge) => {
+    const from = edge.dataset.from;
+    const to = edge.dataset.to;
+    const isReqEdge = Boolean(sel && (to === sel || ancestors.has(to)) && ancestors.has(from));
+    const isUnlockEdge = Boolean(sel && (from === sel || descendants.has(from)) && descendants.has(to));
+
+    edge.classList.toggle("is-req", isReqEdge);
+    edge.classList.toggle("is-unlock", isUnlockEdge);
+    edge.classList.toggle("is-dimmed", Boolean(sel && !isReqEdge && !isUnlockEdge));
+
+    if (isReqEdge) edge.setAttribute("marker-end", "url(#arrow-req)");
+    else if (isUnlockEdge) edge.setAttribute("marker-end", "url(#arrow-unlock)");
+    else edge.setAttribute("marker-end", "url(#arrow)");
+  });
+
+  const panel = document.querySelector("#graph-selection");
+  if (panel) panel.innerHTML = renderGraphSelectionMarkup(snapshot, sel);
+}
+
+// --- src/presentation/views/profileView.js ---
+/**
+ * Capa de Presentación — Vista de Perfil, Accesibilidad, Respaldo y Compartir
+ */
+
+
+
+function renderProfileView(snapshot) {
+  const { state, curriculum, achievements } = snapshot;
+  const unlocked = achievements.filter((b) => b.unlocked).length;
+  const currentYear = new Date().getFullYear();
+
+  return `<section aria-labelledby="profile-title">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Tu espacio personal</p>
+        <h1 id="profile-title">Mi perfil y respaldo</h1>
+        <p class="subheading">Configurá accesibilidad, guardá copias de tu progreso o compartí UNTrack con tus compañeros.</p>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <section class="profile-card card" aria-labelledby="student-title">
+        <div class="profile-head">
+          <span class="profile-avatar" aria-hidden="true">${escapeHtml((state.profile.name.trim()[0] || "E").toUpperCase())}</span>
+          <div>
+            <h2 id="student-title">${state.profile.name.trim() ? escapeHtml(state.profile.name.trim()) : `Estudiante ${escapeHtml(curriculum.institution)}`}</h2>
+            <p>${escapeHtml(curriculum.degree)} · Ingreso ${escapeHtml(state.profile.startYear)}</p>
+          </div>
+        </div>
+        <form id="profile-form" class="form-grid">
+          <div class="field">
+            <label for="student-name">Nombre o apodo (opcional)</label>
+            <input id="student-name" name="name" maxlength="50" autocomplete="given-name" value="${escapeHtml(state.profile.name)}" placeholder="¿Cómo querés que te saludemos?">
+          </div>
+          <div class="field">
+            <label for="start-year">Año de ingreso a la ${escapeHtml(curriculum.institution)}</label>
+            <select id="start-year" name="startYear">
+              ${Array.from({ length: 12 }, (_, idx) => currentYear - idx)
+                .map((y) => `<option value="${y}" ${String(y) === String(state.profile.startYear) ? "selected" : ""}>${y}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <button class="button button-primary" type="submit">Guardar perfil</button>
+        </form>
+      </section>
+
+      <section class="profile-card card" aria-labelledby="settings-title">
+        <h2 id="settings-title">Accesibilidad y preferencias</h2>
+        <div class="setting-row">
+          <span><strong>Modo oscuro</strong><small>Paleta descansada con alto contraste para estudiar de noche.</small></span>
+          <input class="switch" type="checkbox" role="switch" data-setting="darkMode" aria-label="Activar modo oscuro" ${state.settings.darkMode ? "checked" : ""}>
+        </div>
+        <div class="setting-row">
+          <span><strong>Alto contraste (WCAG AAA)</strong><small>Refuerza bordes, etiquetas y contraste de texto.</small></span>
+          <input class="switch" type="checkbox" role="switch" data-setting="highContrast" aria-label="Activar alto contraste" ${state.settings.highContrast ? "checked" : ""}>
+        </div>
+        <div class="setting-row">
+          <span><strong>Tamaño de fuente</strong><small>Ajustá toda la interfaz a tu comodidad visual.</small></span>
+          <div class="segmented" role="group" aria-label="Tamaño de texto">
+            ${[["small", "A−"], ["medium", "A"], ["large", "A+"]].map(([size, label]) => `
+              <button type="button" class="${state.settings.fontSize === size ? "is-active" : ""}" data-font-size="${size}" aria-pressed="${state.settings.fontSize === size}">${label}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="setting-row">
+          <span><strong>Habilitar cursada con regularizadas</strong><small>Modo orientativo: permite simular cursadas con finales pendientes.</small></span>
+          <input class="switch" type="checkbox" role="switch" data-setting="allowRegularizedPrereqs" aria-label="Habilitar cursada con materias regularizadas" ${state.settings.allowRegularizedPrereqs ? "checked" : ""}>
+        </div>
+        <div class="setting-row">
+          <span><strong>Reducir animaciones</strong><small>Desactiva confeti y transiciones de movimiento.</small></span>
+          <input class="switch" type="checkbox" role="switch" data-setting="reduceMotion" aria-label="Reducir animaciones" ${state.settings.reduceMotion ? "checked" : ""}>
+        </div>
+        <button class="button button-sm button-outline" style="margin-top:10px" type="button" data-action="report-accessibility">Reportar problema de accesibilidad</button>
+      </section>
+
+      <section class="profile-card profile-card-wide card" aria-labelledby="sync-title">
+        <div class="section-heading" style="margin:0 0 6px">
+          <div>
+            <h2 id="sync-title">Respaldo, sincronización y compartir con compañeros</h2>
+            <p class="subheading">No necesitás cuenta: llevá tu progreso del celular a la compu o pasale la app al grupo de cursada.</p>
+          </div>
+        </div>
+        <div class="share-actions">
+          <button class="button button-outline" type="button" data-action="copy-whatsapp-summary">${ICONS.share} Copiar mi avance para WhatsApp</button>
+          <button class="button button-outline" type="button" data-action="copy-sync-link">${ICONS.link} Copiar enlace con mi progreso</button>
+          <button class="button button-outline" type="button" data-action="export-json">${ICONS.download} Descargar respaldo (.json)</button>
+          <button class="button button-outline" type="button" data-action="trigger-import">${ICONS.upload} Importar respaldo (.json)</button>
+          <button class="button button-outline" type="button" data-action="print-summary">${ICONS.print} Imprimir / Guardar PDF</button>
+          <button class="button button-accent" type="button" data-action="copy-invite">${ICONS.sparkle} Copiar mensaje para compañeros</button>
+        </div>
+        <input id="import-file-input" type="file" accept="application/json,.json" class="sr-only" aria-label="Importar archivo de respaldo JSON">
+        <p class="data-note">Tus datos se guardan solo en tu dispositivo (cumpliendo buenas prácticas de privacidad y la Ley 25.326). Al usar "Copiar enlace con mi progreso", el estado viaja únicamente dentro del enlace que vos elegís compartir.</p>
+      </section>
+
+      <section class="profile-card card" aria-labelledby="achievements-title">
+        <div class="section-heading" style="margin:0 0 12px">
+          <div>
+            <h2 id="achievements-title">Tus logros</h2>
+            <p class="subheading tabular">${unlocked} de ${achievements.length} insignias desbloqueadas</p>
+          </div>
+        </div>
+        <div class="badge-list">
+          ${achievements.map((item) => `
+            <div class="badge-item ${item.unlocked ? "is-unlocked" : ""}">
+              <span class="badge-icon" aria-hidden="true">${item.unlocked ? ICONS.award : ICONS.lock}</span>
+              <span>
+                <strong>${escapeHtml(item.title)}</strong>
+                <small>${escapeHtml(item.description)}</small>
+              </span>
+            </div>`).join("")}
+        </div>
+      </section>
+
+      <section class="profile-card card" aria-labelledby="help-title">
+        <h2 id="help-title">Ayuda, documentación y contacto</h2>
+        <div class="help-list">
+          <details>
+            <summary>¿Cómo se calcula el progreso y el promedio?</summary>
+            <p>El porcentaje cuenta únicamente materias marcadas como <strong>Aprobadas</strong> sobre el total de ${curriculum.courses.length} materias. El promedio se calcula con las notas que cargues en tus materias aprobadas.</p>
+          </details>
+          <details>
+            <summary>¿Qué diferencia hay entre En curso y Regularizada?</summary>
+            <p><strong>En curso</strong> indica las materias que estás cursando este cuatrimestre (y suma tus horas semanales). <strong>Regularizada</strong> sirve para llevar registro de materias ya cursadas con examen final pendiente.</p>
+          </details>
+          <details>
+            <summary>¿Cómo paso mis datos a otro dispositivo?</summary>
+            <p>Usá <strong>Copiar enlace con mi progreso</strong> (mandátelo por WhatsApp y abrilo desde tu celu o compu) o descargá un archivo <strong>.json</strong> y luego importalo.</p>
+          </details>
+          <details>
+            <summary>¿UNTrack reemplaza al SIU Guaraní?</summary>
+            <p>No. Es una herramienta de organización creada para estudiantes de ${escapeHtml(curriculum.degreeShort)}. Verificá inscripciones, mesas y correlatividades oficiales en SIU Guaraní y en la ${escapeHtml(curriculum.institution)}.</p>
+          </details>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <a class="button button-sm button-outline" href="${escapeHtml(curriculum.pdfPlanUrl)}" target="_blank" rel="noreferrer">Plan oficial ${escapeHtml(curriculum.resolution)} ${ICONS.external}</a>
+          <button class="button button-sm button-outline" type="button" data-action="open-contact">Contactar ${escapeHtml(curriculum.department)}</button>
+          <button class="button button-sm button-outline" type="button" data-action="replay-onboarding">Ver guía rápida</button>
+        </div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+          <button class="button button-sm button-danger" type="button" data-action="reset-progress">Borrar todos mis datos locales</button>
+        </div>
+      </section>
+    </div>
+  </section>`;
+}
+
+// --- src/presentation/components/dialogs.js ---
+/**
+ * Capa de Presentación — Componentes de Diálogos / Modales
+ */
+
+
+
+
+function openCourseDetailDialog(dialogEl, snapshot, courseId) {
+  const { state, curriculum, courseById, ruleOptions } = snapshot;
+  const course = courseById.get(courseId);
+  if (!course) return;
+
+  const status = getCourseStatus(state.statuses, course.id);
+  const details = state.details[course.id] || { grade: "", term: "", note: "" };
+  const locked = isCourseLocked(course, state.statuses, ruleOptions);
+  const blockers = getMissingRequirements(course, state.statuses, ruleOptions);
+  const dependents = getDirectDependents(course.id, curriculum.courses);
+  const activeDependents = dependents.filter((d) => getCourseStatus(state.statuses, d.id) !== COURSE_STATUS.AVAILABLE);
+  const termMeta = curriculum.terms.find((t) => t.term === course.term);
+
+  const statusChoices = [
+    [COURSE_STATUS.AVAILABLE, "Por cursar", ICONS.book],
+    [COURSE_STATUS.IN_PROGRESS, "En curso", ICONS.clock],
+    [COURSE_STATUS.REGULARIZED, "Regularizada (final)", ICONS.bookmark],
+    [COURSE_STATUS.APPROVED, "Aprobada", ICONS.check]
+  ];
+
+  dialogEl.innerHTML = `<div class="dialog-content">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">Materia ${course.id} · ${escapeHtml(termMeta?.short || "")} · ${escapeHtml(course.area)}</p>
+        <h2 id="dialog-title">${escapeHtml(course.name)}</h2>
+        <p>Régimen cuatrimestral · ${course.hours} horas semanales</p>
+      </div>
+      <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Cerrar">×</button>
+    </div>
+
+    <form id="course-detail-form" class="dialog-body" data-course-id="${course.id}">
+      <div class="dialog-status">
+        <span class="tag ${getStatusTagClass(course, state.statuses, ruleOptions)}">${getStatusIcon(course, state.statuses, ruleOptions)} ${getStatusLabel(course, state.statuses, ruleOptions)}</span>
+        <p>${course.requirements.length ? `Correlativas: ${escapeHtml(formatPrerequisitesText(course, courseById))}.` : "Sin correlatividades previas."}</p>
+      </div>
+
+      ${locked ? `<div class="chain-box">
+        <h3>Para habilitar esta materia, primero completá:</h3>
+        <div class="chip-list">
+          ${blockers.map((id) => `<button class="course-chip" type="button" data-course="${id}">${id} · ${escapeHtml(courseById.get(id)?.name || id)}</button>`).join("")}
+        </div>
+      </div>` : ""}
+
+      <div class="field">
+        <label>Estado de cursada</label>
+        <input type="hidden" name="status" id="dialog-status-input" value="${status}">
+        <div class="status-pills" role="radiogroup" aria-label="Elegir estado de la materia">
+          ${statusChoices.map(([val, label, icon]) => `
+            <button type="button" class="status-option ${status === val ? "is-selected" : ""}" data-pick-status="${val}" ${locked && val !== COURSE_STATUS.AVAILABLE ? "disabled" : ""}>
+              ${icon} <span>${label}</span>
+            </button>`).join("")}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="dialog-grade">Nota (opcional, 1 a 10)</label>
+          <input id="dialog-grade" name="grade" type="number" min="1" max="10" step="0.5" value="${escapeHtml(details.grade)}" placeholder="Ej. 8">
+        </div>
+        <div class="field">
+          <label for="dialog-term">Cuatrimestre cursado (opcional)</label>
+          <input id="dialog-term" name="term" maxlength="30" value="${escapeHtml(details.term)}" placeholder="Ej. 2026 · 1.º C">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="dialog-note">Apuntes personales (docente, comisión, horario)</label>
+        <textarea id="dialog-note" name="note" maxlength="400" placeholder="Ej. Martes 18 a 22 hs · Aula virtual / Docente...">${escapeHtml(details.note)}</textarea>
+      </div>
+
+      ${dependents.length ? `<div class="chain-box">
+        <h3>Materias que dependen de esta (${dependents.length}):</h3>
+        <div class="chip-list">
+          ${dependents.map((d) => `<button class="course-chip ${getCourseStatus(state.statuses, d.id) === COURSE_STATUS.APPROVED ? "is-approved" : ""}" type="button" data-course="${d.id}">${d.id} · ${escapeHtml(d.name)}</button>`).join("")}
+        </div>
+        ${activeDependents.length ? `<p class="data-note" style="margin-top:8px">Si pasás esta materia a un estado que ya no cumple la correlatividad, sus materias dependientes volverán a "Por cursar".</p>` : ""}
+      </div>` : ""}
+
+      <div class="dialog-actions">
+        <button class="button button-outline" type="button" data-action="close-dialog">Cancelar</button>
+        <button class="button button-primary" type="submit">Guardar cambios</button>
+      </div>
+    </form>
+  </div>`;
+
+  if (!dialogEl.open) dialogEl.showModal();
+}
+
+function openQuickAddDialog(dialogEl, snapshot) {
+  const { state, curriculum, summary, ruleOptions } = snapshot;
+  const available = curriculum.courses.filter(
+    (c) => getCourseStatus(state.statuses, c.id) !== COURSE_STATUS.APPROVED && areRequirementsMet(c, state.statuses, ruleOptions)
+  );
+
+  dialogEl.innerHTML = `<div class="dialog-content">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">Registro rápido</p>
+        <h2 id="dialog-title">Actualizar una materia</h2>
+        <p>Elegí una materia habilitada por tus correlatividades.</p>
+      </div>
+      <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Cerrar">×</button>
+    </div>
+    ${available.length ? `
+      <form id="quick-add-form" class="dialog-body">
+        <div class="field">
+          <label for="add-course">Materia habilitada</label>
+          <select id="add-course" name="courseId">
+            ${available.map((c) => `<option value="${c.id}">${c.id} · ${escapeHtml(c.name)} (${getStatusLabel(c, state.statuses, ruleOptions)})</option>`).join("")}
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="add-status">Nuevo estado</label>
+            <select id="add-status" name="status">
+              <option value="${COURSE_STATUS.APPROVED}">Aprobada</option>
+              <option value="${COURSE_STATUS.IN_PROGRESS}">En curso</option>
+              <option value="${COURSE_STATUS.REGULARIZED}">Regularizada (final pendiente)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-grade">Nota (opcional)</label>
+            <input id="add-grade" name="grade" type="number" min="1" max="10" step="0.5" placeholder="Ej. 9">
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-outline" type="button" data-action="close-dialog">Cancelar</button>
+          <button class="button button-primary" type="submit">Guardar</button>
+        </div>
+      </form>` : `
+      <div class="empty-state">${summary.approved === summary.total
+        ? `¡Ya completaste las ${summary.total} materias de la carrera!`
+        : "No hay materias habilitadas para iniciar ahora. Aprobá las correlativas pendientes."}</div>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-action="close-dialog">Cerrar</button></div>`}
+  </div>`;
+
+  if (!dialogEl.open) dialogEl.showModal();
+  dialogEl.querySelector("#add-course")?.focus();
+}
+
+function openContactDialog(dialogEl, snapshot) {
+  const { state, curriculum } = snapshot;
+  dialogEl.innerHTML = `<div class="dialog-content">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">${escapeHtml(curriculum.department)} · ${escapeHtml(curriculum.institution)}</p>
+        <h2 id="dialog-title">Contactar a la Universidad</h2>
+        <p>Se abrirá tu app de correo con el mensaje listo para enviar a ${escapeHtml(curriculum.contactEmail)}.</p>
+      </div>
+      <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Cerrar">×</button>
+    </div>
+    <form id="contact-form" class="dialog-body">
+      <div class="field"><label for="contact-name">Nombre</label><input id="contact-name" name="name" maxlength="80" autocomplete="name" value="${escapeHtml(state.profile.name)}"></div>
+      <div class="field"><label for="contact-email">Tu correo</label><input id="contact-email" name="email" type="email" maxlength="120" autocomplete="email" required></div>
+      <div class="field"><label for="contact-message">Consulta</label><textarea id="contact-message" name="message" maxlength="2000" required></textarea></div>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-action="close-dialog">Cancelar</button><button class="button button-primary" type="submit">Preparar correo</button></div>
+    </form>
+  </div>`;
+  dialogEl.showModal();
+  dialogEl.querySelector("#contact-email")?.focus();
+}
+
+function openAccessibilityReportDialog(dialogEl) {
+  dialogEl.innerHTML = `<div class="dialog-content">
+    <div class="dialog-header">
+      <div><p class="eyebrow">Accesibilidad</p><h2 id="dialog-title">Reportar un problema</h2><p>Se preparará un correo para el equipo.</p></div>
+      <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Cerrar">×</button>
+    </div>
+    <form id="accessibility-form" class="dialog-body">
+      <div class="field"><label for="report-message">¿Qué problema encontraste?</label><textarea id="report-message" required maxlength="2000" placeholder="Contanos qué estabas intentando hacer y qué ocurrió."></textarea></div>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-action="close-dialog">Cancelar</button><button class="button button-primary" type="submit">Preparar correo</button></div>
+    </form>
+  </div>`;
+  dialogEl.showModal();
+  dialogEl.querySelector("#report-message")?.focus();
+}
+
+function renderOnboardingDialog(dialogEl, curriculum, step) {
+  const slides = [
+    {
+      icon: ICONS.plan,
+      title: `Organizá tu carrera en ${curriculum.terms.length} cuatrimestres`,
+      text: "Cargá tus materias aprobadas, en curso o regularizadas, anotá tus notas y seguí tu promedio real."
+    },
+    {
+      icon: ICONS.graph,
+      title: "Visualizá tus correlatividades sin enredos",
+      text: "Tocá cualquier materia en el mapa para ver qué te falta aprobar y cuántas materias nuevas te destraba."
+    },
+    {
+      icon: ICONS.share,
+      title: "Sin cuenta y lista para compartir",
+      text: "Todo se guarda en tu navegador. Podés respaldar tus datos en un clic o llevarlos a tu celular con un enlace."
+    }
+  ];
+  const slide = slides[step] || slides[0];
+
+  dialogEl.innerHTML = `<div class="dialog-content onboarding">
+    <span class="onboarding-art" aria-hidden="true">${slide.icon}</span>
+    <p class="eyebrow">UNTrack · ${escapeHtml(curriculum.degreeShort)} ${escapeHtml(curriculum.institution)}</p>
+    <h2 id="dialog-title">${slide.title}</h2>
+    <p>${slide.text}</p>
+    <div class="onboarding-dots" aria-label="Paso ${step + 1} de ${slides.length}">
+      ${slides.map((_, idx) => `<span class="${idx === step ? "is-active" : ""}"></span>`).join("")}
+    </div>
+    <div class="dialog-actions" style="width:100%;justify-content:space-between">
+      <button class="button button-outline" type="button" data-action="skip-onboarding">Saltar</button>
+      <button class="button button-primary" type="button" data-action="next-onboarding">${step === slides.length - 1 ? "Comenzar" : "Siguiente →"}</button>
+    </div>
+  </div>`;
+
+  if (!dialogEl.open) dialogEl.showModal();
+  dialogEl.querySelector('[data-action="next-onboarding"]')?.focus();
+}
+
+// --- src/presentation/controller.js ---
+/**
+ * Capa de Presentación — Controlador UI
+ * Conecta eventos del DOM con los casos de uso de `untrackService` y coordina el renderizado.
+ */
+
+
+
+
+
+
+
+
+
+function createUIController({ service, root }) {
+  const pageContent = root.querySelector("#page-content");
+  const subjectDialog = root.querySelector("#subject-dialog");
+  const toastRegion = root.querySelector("#toast-region");
+  const celebrationLayer = root.querySelector("#celebration-layer");
+
+  const uiState = {
+    activePage: "inicio",
+    selectedYear: 0,
+    activeFilter: "todas",
+    searchQuery: "",
+    selectedGraphCourse: null,
+    graphScale: 1,
+    graphOnlyLinked: false,
+    onboardingStep: 0,
+    lastApprovedId: null,
+    pendingSharedState: null
+  };
+
+  function updateGlobalChrome(snapshot) {
+    const { state, summary } = snapshot;
+    document.body.classList.toggle("is-dark", Boolean(state.settings.darkMode));
+    document.body.classList.toggle("is-high-contrast", Boolean(state.settings.highContrast));
+    document.body.classList.toggle("reduce-motion", Boolean(state.settings.reduceMotion));
+    document.documentElement.style.setProperty(
+      "--font-scale",
+      state.settings.fontSize === "large" ? "1.12" : state.settings.fontSize === "small" ? "0.92" : "1"
+    );
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.settings.darkMode ? "#0b1220" : "#0f3a66");
+
+    document.querySelectorAll("[data-page]").forEach((btn) => {
+      const active = btn.dataset.page === uiState.activePage;
+      btn.classList.toggle("is-active", active);
+      if (btn.matches(".nav-item, .mobile-nav-item")) {
+        btn.setAttribute("aria-current", active ? "page" : "false");
+      }
+    });
+
+    const avatarButton = document.querySelector(".avatar-button");
+    const profileName = state.profile.name.trim();
+    if (avatarButton) {
+      avatarButton.textContent = (profileName[0] || "E").toUpperCase();
+      avatarButton.setAttribute("aria-label", profileName ? `Abrir perfil de ${profileName}` : "Abrir perfil");
+    }
+
+    const topProgress = document.querySelector("#topbar-progress");
+    if (topProgress) topProgress.textContent = `${summary.percentage}% · ${summary.approved}/${summary.total}`;
+
+    const miniPct = document.querySelector("#rail-progress-pct");
+    const miniBar = document.querySelector("#rail-progress-bar");
+    const miniCaption = document.querySelector("#rail-progress-caption");
+    if (miniPct) miniPct.textContent = `${summary.percentage}%`;
+    if (miniBar) miniBar.style.width = `${summary.percentage}%`;
+    if (miniCaption) miniCaption.textContent = `${summary.approved} de ${summary.total} aprobadas`;
+  }
+
+  function render({ preserveFocus = false } = {}) {
+    const snapshot = service.getSnapshot();
+    updateGlobalChrome(snapshot);
+
+    const viewRenderers = {
+      inicio: () => renderHomeView(snapshot, uiState),
+      plan: () => renderPlanView(snapshot, uiState),
+      correlativas: () => renderCorrelationsView(snapshot, uiState),
+      perfil: () => renderProfileView(snapshot)
+    };
+
+    pageContent.innerHTML = (viewRenderers[uiState.activePage] || viewRenderers.inicio)();
+
+    if (!preserveFocus) {
+      pageContent.focus({ preventScroll: true });
+    }
+
+    if (uiState.lastApprovedId) {
+      const card = pageContent.querySelector(`[data-course="${uiState.lastApprovedId}"]`);
+      if (card) card.classList.add("pulse-approved");
+      uiState.lastApprovedId = null;
+    }
+
+    if (uiState.activePage === "correlativas") {
+      requestAnimationFrame(() => drawCorrelationsGraph(service.getSnapshot(), uiState));
+    }
+  }
+
+  function handleCourseUpdate(courseId, nextStatus, detailPatch) {
+    const course = service.getCourse(courseId);
+    if (!course) return;
+
+    const affected = service.previewAffectedDependents(courseId, nextStatus);
+    if (affected.length) {
+      const confirmed = window.confirm(
+        `Hay ${affected.length} ${affected.length === 1 ? "materia" : "materias"} con avance registrado que dependen de "${course.name}". Si cambiás su estado, volverán a "Por cursar". ¿Continuar?`
+      );
+      if (!confirmed) return;
+    }
+
+    const result = service.updateCourse(courseId, nextStatus, detailPatch);
+    if (!result.ok) {
+      if (result.reason === "MISSING_PREREQUISITES") {
+        showToast(toastRegion, `Primero completá las correlativas de ${course.name}.`);
+      }
+      return;
+    }
+
+    if (subjectDialog.open) subjectDialog.close();
+    if (result.newlyApproved) uiState.lastApprovedId = courseId;
+
+    render();
+
+    if (result.storageError) {
+      showToast(toastRegion, "No se pudieron guardar los cambios. Revisá el espacio disponible del navegador.");
+    } else if (result.newlyApproved) {
+      showToast(
+        toastRegion,
+        result.hitMilestone
+          ? `¡Hito desbloqueado! Alcanzaste el ${result.completedPercent}% de tu carrera.`
+          : `${course.name}: ¡marcada como aprobada!`
+      );
+      if (result.hitMilestone && !service.getSnapshot().state.settings.reduceMotion) {
+        triggerCelebration(celebrationLayer);
+      }
+    } else {
+      showToast(toastRegion, `Se actualizó "${course.name}".`);
+    }
+  }
+
+  async function handleCopy(text, successMsg) {
+    const ok = await copyToClipboard(text);
+    showToast(toastRegion, ok ? successMsg : "No se pudo copiar automáticamente.");
+  }
+
+  function bindEvents() {
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("button, a");
+      if (!target) return;
+
+      if (target.dataset.page) {
+        const pageChanged = uiState.activePage !== target.dataset.page;
+        uiState.activePage = target.dataset.page;
+        render();
+        if (pageChanged) requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        return;
+      }
+
+      if (target.dataset.selectYear !== undefined) {
+        uiState.selectedYear = Number(target.dataset.selectYear);
+        const pageChanged = uiState.activePage !== "plan";
+        uiState.activePage = "plan";
+        render();
+        if (pageChanged) requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        return;
+      }
+
+      if (target.dataset.filter) {
+        uiState.activeFilter = target.dataset.filter;
+        render({ preserveFocus: true });
+        return;
+      }
+
+      if (target.dataset.pickStatus) {
+        const input = subjectDialog.querySelector("#dialog-status-input");
+        if (input) input.value = target.dataset.pickStatus;
+        subjectDialog.querySelectorAll("[data-pick-status]").forEach((btn) => {
+          btn.classList.toggle("is-selected", btn === target);
+        });
+        return;
+      }
+
+      if (target.dataset.course && !target.dataset.action) {
+        openCourseDetailDialog(subjectDialog, service.getSnapshot(), target.dataset.course);
+        return;
+      }
+
+      if (target.dataset.graphCourse) {
+        uiState.selectedGraphCourse = uiState.selectedGraphCourse === target.dataset.graphCourse
+          ? null
+          : target.dataset.graphCourse;
+        updateCorrelationsHighlights(service.getSnapshot(), uiState.selectedGraphCourse);
+        return;
+      }
+
+      if (target.dataset.zoom !== undefined) {
+        uiState.graphScale = target.dataset.zoom === "0"
+          ? 1
+          : Math.max(0.6, Math.min(1.35, Math.round((uiState.graphScale + Number(target.dataset.zoom) * 0.1) * 10) / 10));
+        drawCorrelationsGraph(service.getSnapshot(), uiState);
+        return;
+      }
+
+      if (target.dataset.fontSize) {
+        service.updateSetting("fontSize", target.dataset.fontSize);
+        render({ preserveFocus: true });
+        return;
+      }
+
+      const snapshot = service.getSnapshot();
+      switch (target.dataset.action) {
+        case "open-add":
+          openQuickAddDialog(subjectDialog, snapshot);
+          break;
+        case "close-dialog":
+          subjectDialog.close();
+          break;
+        case "dismiss-welcome":
+          service.dismissWelcome();
+          render({ preserveFocus: true });
+          break;
+        case "apply-shared":
+          if (uiState.pendingSharedState) {
+            service.replaceState(uiState.pendingSharedState);
+            uiState.pendingSharedState = null;
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            render();
+            showToast(toastRegion, "¡Progreso del enlace cargado en este dispositivo!");
+          }
+          break;
+        case "dismiss-shared":
+          uiState.pendingSharedState = null;
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          render({ preserveFocus: true });
+          break;
+        case "clear-search":
+          uiState.searchQuery = "";
+          render({ preserveFocus: true });
+          document.querySelector("#plan-search")?.focus();
+          break;
+        case "clear-filters":
+          uiState.searchQuery = "";
+          uiState.activeFilter = "todas";
+          uiState.selectedYear = 0;
+          render({ preserveFocus: true });
+          break;
+        case "clear-graph-selection":
+          uiState.selectedGraphCourse = null;
+          updateCorrelationsHighlights(snapshot, null);
+          break;
+        case "show-relation-list":
+          document.querySelector("#relation-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          break;
+        case "copy-whatsapp-summary":
+          handleCopy(formatWhatsAppSummary(snapshot.curriculum, snapshot.state), "Resumen copiado. ¡Pegalo en WhatsApp!");
+          break;
+        case "copy-invite": {
+          const url = window.location.protocol.startsWith("http")
+            ? `${window.location.origin}${window.location.pathname}`
+            : "";
+          handleCopy(formatInviteMessage(snapshot.curriculum, url), "Mensaje de invitación copiado para tus compañeros.");
+          break;
+        }
+        case "copy-sync-link": {
+          const hash = encodeProgressToHash(snapshot.state);
+          const link = `${window.location.href.split("#")[0]}#u=${hash}`;
+          handleCopy(link, "Enlace con tu progreso copiado. Abrilo en tu otro dispositivo para sincronizar.");
+          break;
+        }
+        case "export-json": {
+          const envelope = createBackupEnvelope(snapshot.state, snapshot.curriculum);
+          downloadJsonFile(`untrack-respaldo-${new Date().toISOString().slice(0, 10)}.json`, envelope);
+          showToast(toastRegion, "Respaldo descargado en formato JSON.");
+          break;
+        }
+        case "trigger-import":
+          document.querySelector("#import-file-input")?.click();
+          break;
+        case "print-summary":
+          window.print();
+          break;
+        case "replay-onboarding":
+          uiState.onboardingStep = 0;
+          renderOnboardingDialog(subjectDialog, snapshot.curriculum, 0);
+          break;
+        case "open-contact":
+          openContactDialog(subjectDialog, snapshot);
+          break;
+        case "report-accessibility":
+          openAccessibilityReportDialog(subjectDialog);
+          break;
+        case "reset-progress":
+          if (window.confirm("Se borrarán todas las materias, notas, perfil y preferencias guardadas en este navegador. ¿Querés continuar?")) {
+            service.resetAll();
+            uiState.selectedYear = 0;
+            uiState.activeFilter = "todas";
+            uiState.searchQuery = "";
+            uiState.selectedGraphCourse = null;
+            render();
+            showToast(toastRegion, "Se borraron todos tus datos locales.");
+          }
+          break;
+        case "skip-onboarding":
+          service.completeOnboarding();
+          if (subjectDialog.open) subjectDialog.close();
+          break;
+        case "next-onboarding":
+          if (uiState.onboardingStep < 2) {
+            uiState.onboardingStep += 1;
+            renderOnboardingDialog(subjectDialog, snapshot.curriculum, uiState.onboardingStep);
+          } else {
+            service.completeOnboarding();
+            if (subjectDialog.open) subjectDialog.close();
+          }
+          break;
+        default:
+          break;
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      if (event.target.id === "plan-search") {
+        uiState.searchQuery = event.target.value;
+        const pos = event.target.selectionStart;
+        render({ preserveFocus: true });
+        const input = document.querySelector("#plan-search");
+        if (input) {
+          input.focus();
+          input.setSelectionRange(pos, pos);
+        }
+      }
+    });
+
+    document.addEventListener("change", async (event) => {
+      const target = event.target;
+      if (target.id === "import-file-input") {
+        const file = target.files?.[0];
+        target.value = "";
+        if (!file) return;
+        try {
+          const text = await readTextFile(file);
+          const parsed = parseBackupEnvelope(text, service.getSnapshot().curriculum);
+          service.replaceState(parsed);
+          render();
+          showToast(toastRegion, "¡Respaldo importado con éxito!");
+        } catch {
+          showToast(toastRegion, "El archivo seleccionado no es un respaldo válido de UNTrack.");
+        }
+        return;
+      }
+
+      if (target.dataset.action === "toggle-linked-only") {
+        uiState.graphOnlyLinked = target.checked;
+        render({ preserveFocus: true });
+        return;
+      }
+
+      if (target.matches("[data-setting]")) {
+        const key = target.dataset.setting;
+        service.updateSetting(key, target.type === "checkbox" ? target.checked : target.value);
+        render({ preserveFocus: true });
+      }
+    });
+
+    document.addEventListener("submit", (event) => {
+      const snapshot = service.getSnapshot();
+
+      if (event.target.id === "course-detail-form") {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        handleCourseUpdate(event.target.dataset.courseId, String(formData.get("status")), {
+          grade: String(formData.get("grade") || ""),
+          term: String(formData.get("term") || ""),
+          note: String(formData.get("note") || "")
+        });
+        return;
+      }
+
+      if (event.target.id === "quick-add-form") {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const courseId = String(formData.get("courseId"));
+        const prev = service.getCourseDetail(courseId);
+        handleCourseUpdate(courseId, String(formData.get("status")), {
+          ...prev,
+          grade: String(formData.get("grade") || prev.grade || "")
+        });
+        return;
+      }
+
+      if (event.target.id === "profile-form") {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        service.updateProfile({
+          name: String(formData.get("name") || ""),
+          startYear: String(formData.get("startYear") || new Date().getFullYear())
+        });
+        render({ preserveFocus: true });
+        showToast(toastRegion, "Tu perfil se guardó en este dispositivo.");
+        return;
+      }
+
+      if (event.target.id === "accessibility-form") {
+        event.preventDefault();
+        const msg = subjectDialog.querySelector("#report-message").value.trim();
+        if (!msg) return;
+        subjectDialog.close();
+        window.location.href = `mailto:${snapshot.curriculum.contactEmail}?subject=${encodeURIComponent("Reporte de accesibilidad UNTrack")}&body=${encodeURIComponent(msg)}`;
+        return;
+      }
+
+      if (event.target.id === "contact-form") {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const body = [
+          `Nombre: ${String(formData.get("name") || "").trim()}`,
+          `Correo: ${String(formData.get("email") || "").trim()}`,
+          "",
+          String(formData.get("message") || "").trim()
+        ].join("\n");
+        subjectDialog.close();
+        window.location.href = `mailto:${snapshot.curriculum.contactEmail}?subject=${encodeURIComponent(`Consulta ${snapshot.curriculum.degreeShort} ${snapshot.curriculum.institution}`)}&body=${encodeURIComponent(body)}`;
+      }
+    });
+
+    subjectDialog.addEventListener("click", (event) => {
+      if (event.target === subjectDialog) subjectDialog.close();
+    });
+
+    window.addEventListener("resize", () => {
+      if (uiState.activePage === "correlativas") {
+        drawCorrelationsGraph(service.getSnapshot(), uiState);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && !event.ctrlKey && !event.metaKey && !subjectDialog.open) {
+        const active = document.activeElement;
+        if (active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return;
+        if (uiState.activePage === "plan") {
+          event.preventDefault();
+          document.querySelector("#plan-search")?.focus();
+        }
+      }
+    });
+  }
+
+  return {
+    start() {
+      const snapshot = service.getSnapshot();
+      uiState.pendingSharedState = decodeProgressFromHash(
+        window.location.hash,
+        snapshot.curriculum,
+        snapshot.state.settings
+      );
+      bindEvents();
+      render();
+      if (!uiState.pendingSharedState && service.shouldShowOnboarding()) {
+        uiState.onboardingStep = 0;
+        renderOnboardingDialog(subjectDialog, snapshot.curriculum, 0);
+      }
+    }
+  };
+}
+
+// --- src/main.js ---
+/**
+ * Raíz de Composición (Composition Root) — UNTrack
+ *
+ * Ensambla todas las capas inyectando dependencias concretas:
+ *   Data (Catálogos) + Infrastructure (Storage) -> Application (Service) -> Presentation (UI)
+ *
+ * Para cambiar de localStorage a Firebase/API REST en el futuro,
+ * solo hace falta reemplazar `createLocalStorageAdapter` en este archivo.
+ */
+
+
+
+
+
+const curriculumRegistry = createCurriculumRegistry();
+const storage = createLocalStorageAdapter({
+  storageKey: "untrack-v2",
+  legacyKeys: ["untrack-v1"]
+});
+
+const service = createUNTrackService({
+  storage,
+  curriculumRegistry,
+  initialCurriculumId: DEFAULT_CURRICULUM_ID
+});
+
+const ui = createUIController({
+  service,
+  root: document
+});
+
+window.__UNTRACK_BOOTED__ = true;
+ui.start();
+})();
+  </script>
+  </body>
+</html>
